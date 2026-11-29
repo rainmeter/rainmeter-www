@@ -17,6 +17,11 @@
         margin-top: 3px;
     }
 }
+@media (max-width: 800px) {
+    .intro {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
 @media (max-width: 700px) {
     .container {
         width: calc(100% - 40px);
@@ -41,7 +46,6 @@
         font-size: 0.875rem;
     }
     .intro {
-        grid-template-columns: 1fr;
         padding-block: 48px 36px;
         gap: 56px;
     }

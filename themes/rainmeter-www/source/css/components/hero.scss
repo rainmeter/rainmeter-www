@@ -1,6 +1,6 @@
 .intro {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) clamp(340px, 28vw, 360px);
     align-items: start;
     gap: 80px;
     padding-block: 84px 72px;
@@ -19,11 +19,10 @@
 }
 .intro-sidebar {
     display: grid;
-    gap: 24px;
+    gap: 36px;
 }
 @media (min-width: 1001px) {
     .intro {
-        grid-template-columns: minmax(0, 1fr) clamp(280px, 28vw, 340px);
         padding-bottom: 48px;
     }
 }
