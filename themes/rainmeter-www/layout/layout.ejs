@@ -5,14 +5,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="<%= config.description %>">
-    <meta itemprop="name" content="Rainmeter, desktop customization tool">
-    <meta itemprop="description" content="<%= config.description %>">
-    <meta name="og:title" content="Rainmeter, desktop customization tool">
-    <meta name="og:description" content="<%= config.description %>">
-    <meta name="og:image" content="https://www.rainmeter.net/img/media_image.png">
-    <meta name="og:url" content="https://www.rainmeter.net">
-    <meta name="og:site_name" content="Rainmeter">
-    <meta name="og:type" content="website">
+    <meta property="og:title" content="Rainmeter, desktop customization tool">
+    <meta property="og:description" content="<%= config.description %>">
+    <meta property="og:image" content="https://www.rainmeter.net/img/media_image.png">
+    <meta property="og:url" content="https://www.rainmeter.net">
+    <meta property="og:site_name" content="Rainmeter">
+    <meta property="og:type" content="website">
     <title><% if (page.title) { %><%= page.title %> - <% } %>Rainmeter, desktop customization tool</title>
     <link rel="stylesheet" href="/css/style.css?v=6">
     <link rel="shortcut icon" href="/favicon.ico?v=2">
@@ -21,7 +19,7 @@
 <body>
     <a class="skip-link" href="#content">Skip to content</a>
     <%- body %>
-    <script src="/js/main.js" defer></script>
+    <script src="/js/main.js?v=2" defer></script>
 </body>
 
 </html>

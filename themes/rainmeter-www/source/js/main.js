@@ -36,8 +36,3 @@ if (dialog && typeof dialog.showModal === "function") {
     });
     dialog.addEventListener("close", () => content.replaceChildren());
 }
-document.querySelectorAll(".clickable-row").forEach((row) => {
-    row.addEventListener("click", (event) => {
-        if (event.target.tagName === "TD" && row.dataset.href) window.location.href = row.dataset.href;
-    });
-});
