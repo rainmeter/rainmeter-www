@@ -20,10 +20,11 @@
     --code-text: #b5e6f5;
 }
 @media (prefers-color-scheme: light) {
-    .adaptive-surface,
-    .home-page {
+    :root {
         color-scheme: light;
         --bg: #eaf4fd;
+        --bg-glow-left: rgb(45 131 220 / 3%);
+        --bg-glow-right: rgb(29 116 210 / 6%);
         --surface: #fff;
         --line: #cad9e6;
         --text: #102334;
@@ -39,12 +40,6 @@
         --warning-text: #795015;
         --code-bg: #e2edf6;
         --code-text: #154969;
-        background-color: var(--bg);
-        color: var(--text);
-    }
-    .home-page {
-        --bg-glow-left: rgb(45 131 220 / 3%);
-        --bg-glow-right: rgb(29 116 210 / 6%);
     }
 }
 * {
