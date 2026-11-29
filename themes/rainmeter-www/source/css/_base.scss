@@ -7,10 +7,11 @@
     --line: #1b3447;
     --text: #e8f4fa;
     --muted: #9aafbf;
-    --cyan: #86def7;
+    --cyan: #6dc3db;
+    --primary-button-bg: var(--cyan);
     --link-hover: #45c3ed;
-    --action-border: rgb(134 222 247 / 40%);
-    --action-hover: rgb(134 222 247 / 10%);
+    --action-border: rgb(109 195 219 / 40%);
+    --action-hover: rgb(109 195 219 / 10%);
     --header-tint: rgb(0 0 0 / 15%);
     --panel-border: rgb(154 229 254 / 14%);
     --panel-bg: linear-gradient(145deg, rgb(29 165 223 / 8%), rgb(0 64 153 / 14%));
@@ -30,6 +31,7 @@
         --text: #102334;
         --muted: #30485e;
         --cyan: #0871ae;
+        --primary-button-bg: #86def7;
         --link-hover: #004099;
         --action-border: #5886a0;
         --action-hover: #e4f2fb;
@@ -150,9 +152,9 @@ hr {
         transform 0.18s;
 }
 .btn-primary {
-    background: #86def7;
+    background: var(--primary-button-bg);
     color: #062238;
-    border-color: #86def7;
+    border-color: var(--primary-button-bg);
 }
 .btn:hover {
     background: #b1ebfc;
