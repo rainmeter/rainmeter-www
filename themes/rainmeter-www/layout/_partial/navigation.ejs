@@ -8,7 +8,7 @@
         </a>
         <nav aria-label="Main navigation">
             <% for (var label in theme.menu) { var item = theme.menu[label]; %>
-            <a href="<%= label === 'Home' ? '/' : url_for(item.url) %>"
+            <a href="<%= label === 'Home' ? '/' : url_for(item.url) %>" data-label="<%= label %>"
                 <%- is_current(label === 'Home' ? '/' : item.url) ? 'aria-current="page"' : '' %>>
                 <%= label %>
             </a>

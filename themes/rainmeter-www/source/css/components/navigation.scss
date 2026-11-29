@@ -30,6 +30,15 @@
     font-size: 1rem;
     color: var(--muted);
 }
+/* Reserve the active label's width without adding height. */
+.site-header nav a::after {
+    content: attr(data-label);
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: 600;
+}
 .site-header nav a[aria-current] {
     color: var(--cyan);
     font-weight: 600;
