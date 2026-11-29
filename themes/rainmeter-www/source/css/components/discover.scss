@@ -6,8 +6,12 @@
     width: 130px;
     margin-bottom: 20px;
 }
-.discover-links .row {
-    margin-bottom: 40px;
+.discover-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 48px;
+    max-width: 900px;
+    margin: 0 auto 40px;
 }
 .discover-links p {
     font-size: 0.85rem;
