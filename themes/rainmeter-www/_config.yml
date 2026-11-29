@@ -65,37 +65,37 @@ carousel:
 gallery:
   - type: 'image'
     link: https://www.reddit.com/r/Rainmeter/comments/60qz2m/cyberpunk_coffee/
-    thumbnailURL: img/showcase/thumb_CyberpunkCoffee.png
+    thumbnailURL: img/showcase/thumb_CyberpunkCoffee.avif
     content: img/showcase/cyberpunkcoffee.gif
     title: 'Cyberpunk Coffee'
     author: 'Labr4t'
   - type: 'video'
     link: https://www.reddit.com/r/Rainmeter/comments/5erns9/a_clean_daft_punk_setup_giving_life_back_to_music/
-    thumbnailURL: img/showcase/thumb_cleanDaftPunk.png
+    thumbnailURL: img/showcase/thumb_cleanDaftPunk.avif
     content: img/showcase/cleanDaftPunk.webm
     title: 'Clean Daft Punk setup'
     author: 'The_siderian'
   - type: 'video'
     link: https://www.reddit.com/r/Rainmeter/comments/6fi83s/blue_and_simple/
-    thumbnailURL: img/showcase/thumb_BlueAndSimple.png
+    thumbnailURL: img/showcase/thumb_BlueAndSimple.avif
     content: img/showcase/BlueAndSimple.mp4
     title: 'Blue and Simple'
     author: 'keeWend'
   - type: 'image'
     link: https://hiphopium.deviantart.com/art/Momento-698402825
-    thumbnailURL: img/showcase/thumb_momento.png
+    thumbnailURL: img/showcase/thumb_momento.avif
     content: img/showcase/momento.png
     title: 'Momento'
     author: 'HipHopium'
   - type: 'image'
     link: https://iroaseta.deviantart.com/art/Geometry-Rainmeter-666821772
-    thumbnailURL: img/showcase/thumb_geometry.png
+    thumbnailURL: img/showcase/thumb_geometry.avif
     content: img/showcase/geometry.png
     title: 'Geometry Rainmeter'
     author: 'Iroaseta'
   - type: 'video'
     link: https://www.reddit.com/r/Rainmeter/comments/6gv77s/so_this_is_the_volume2_of_my_zelda_theme/
-    thumbnailURL: img/showcase/thumb_ZeldaTheme2.png
+    thumbnailURL: img/showcase/thumb_ZeldaTheme2.avif
     content: img/showcase/ZeldaTheme2.webm
     title: 'Zelda theme 2.0'
     author: 'NicoNoFace'
