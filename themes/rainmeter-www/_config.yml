@@ -63,24 +63,6 @@ carousel:
 
 # Showcase gallery
 gallery:
-  - type: 'video'
-    link: https://www.reddit.com/r/Rainmeter/comments/5rg8fp/howling_atat/
-    thumbnailURL: img/showcase/thumb_HowlingATAT.png
-    content: img/showcase/HowlingATAT.webm
-    title: 'Howling AT-AT'
-    author: 'Jumats'
-  - type: 'image'
-    link: https://hiphopium.deviantart.com/art/Momento-698402825
-    thumbnailURL: img/showcase/thumb_momento.png
-    content: img/showcase/momento.png
-    title: 'Momento'
-    author: 'HipHopium'
-  - type: 'image'
-    link: https://www.deviantart.com/art/Rime-Rainmeter-642132946
-    thumbnailURL: img/showcase/thumb_rime.png
-    content: img/showcase/rime.png
-    title: 'Rime Rainmeter'
-    author: 'Iroaseta'
   - type: 'image'
     link: https://www.reddit.com/r/Rainmeter/comments/60qz2m/cyberpunk_coffee/
     thumbnailURL: img/showcase/thumb_CyberpunkCoffee.png
@@ -100,11 +82,11 @@ gallery:
     title: 'Blue and Simple'
     author: 'keeWend'
   - type: 'image'
-    link: https://www.reddit.com/user/khanhas
-    thumbnailURL: img/showcase/thumb_polybar.png
-    content: img/showcase/polybar.png
-    title: 'polybar'
-    author: 'khanhas'
+    link: https://hiphopium.deviantart.com/art/Momento-698402825
+    thumbnailURL: img/showcase/thumb_momento.png
+    content: img/showcase/momento.png
+    title: 'Momento'
+    author: 'HipHopium'
   - type: 'image'
     link: https://iroaseta.deviantart.com/art/Geometry-Rainmeter-666821772
     thumbnailURL: img/showcase/thumb_geometry.png
