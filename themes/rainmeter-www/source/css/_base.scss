@@ -1,6 +1,8 @@
 :root {
     color-scheme: dark;
     --bg: #06131f;
+    --bg-glow-left: rgb(0 64 153 / 7%);
+    --bg-glow-right: rgb(0 64 153 / 18%);
     --surface: #0b2032;
     --line: #1b3447;
     --text: #e8f4fa;
@@ -21,11 +23,11 @@
     .adaptive-surface,
     .home-page {
         color-scheme: light;
-        --bg: #f3f8fc;
+        --bg: #eaf4fd;
         --surface: #fff;
         --line: #cad9e6;
-        --text: #142a3c;
-        --muted: #435c70;
+        --text: #102334;
+        --muted: #30485e;
         --cyan: #00628c;
         --link-hover: #004099;
         --action-border: #5886a0;
@@ -37,8 +39,12 @@
         --warning-text: #795015;
         --code-bg: #e2edf6;
         --code-text: #154969;
-        background: var(--bg);
+        background-color: var(--bg);
         color: var(--text);
+    }
+    .home-page {
+        --bg-glow-left: rgb(45 131 220 / 3%);
+        --bg-glow-right: rgb(29 116 210 / 6%);
     }
 }
 * {
@@ -51,8 +57,8 @@ html {
 body {
     margin: 0;
     background:
-        radial-gradient(ellipse 46% 360px at left top, rgb(0 64 153 / 7%), transparent),
-        radial-gradient(ellipse 65% 480px at 83% 190px, rgb(0 64 153 / 18%), transparent 85%),
+        radial-gradient(ellipse 46% 360px at left top, var(--bg-glow-left), transparent),
+        radial-gradient(ellipse 65% 480px at 83% 190px, var(--bg-glow-right), transparent 85%),
         var(--bg);
     color: var(--text);
     font:
