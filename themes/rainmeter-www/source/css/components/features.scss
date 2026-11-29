@@ -49,3 +49,14 @@
 .features-list strong {
     color: var(--text);
 }
+@media (prefers-color-scheme: light) {
+    .features-icon.fast {
+        color: #935b00;
+    }
+    .features-icon.customizable {
+        color: #076295;
+    }
+    .features-icon.helpful {
+        color: #ac344a;
+    }
+}

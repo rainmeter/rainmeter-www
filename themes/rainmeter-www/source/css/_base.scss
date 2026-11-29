@@ -7,8 +7,6 @@
     --muted: #9aafbf;
     --cyan: #86def7;
     --link-hover: #45c3ed;
-    --heading-accent: #b2eafa;
-    --heading-emphasis: #9ae5fe;
     --action-border: rgb(134 222 247 / 40%);
     --action-hover: rgb(134 222 247 / 10%);
     --header-tint: rgb(0 0 0 / 15%);
@@ -18,6 +16,30 @@
     --warning-text: #dfc49a;
     --code-bg: #112a3c;
     --code-text: #b5e6f5;
+}
+@media (prefers-color-scheme: light) {
+    .adaptive-surface,
+    .home-page {
+        color-scheme: light;
+        --bg: #f3f8fc;
+        --surface: #fff;
+        --line: #cad9e6;
+        --text: #142a3c;
+        --muted: #435c70;
+        --cyan: #00628c;
+        --link-hover: #004099;
+        --action-border: #5886a0;
+        --action-hover: #e4f2fb;
+        --header-tint: rgb(0 64 153 / 4%);
+        --panel-border: #c3d9e9;
+        --panel-bg: linear-gradient(145deg, #f7fcff, #e8f3fa);
+        --panel-shadow: rgb(0 64 80 / 8%);
+        --warning-text: #795015;
+        --code-bg: #e2edf6;
+        --code-text: #154969;
+        background: var(--bg);
+        color: var(--text);
+    }
 }
 * {
     box-sizing: border-box;

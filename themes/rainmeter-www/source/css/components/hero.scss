@@ -6,7 +6,6 @@
     padding-block: 84px 72px;
 }
 .intro h1 {
-    color: var(--heading-accent);
     font-weight: 300;
     font-size: clamp(2rem, 3vw, 2.75rem);
     letter-spacing: normal;
@@ -14,7 +13,6 @@
     margin-bottom: 26px;
 }
 .intro h1 em {
-    color: var(--heading-emphasis);
     font-weight: 600;
 }
 .intro-sidebar {
@@ -36,7 +34,7 @@
     display: flex;
     align-items: center;
     gap: 26px;
-    margin: 30px 0 18px;
+    margin: 30px 0 36px;
 }
 .intro-actions .btn {
     gap: 10px;

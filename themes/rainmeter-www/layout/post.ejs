@@ -1,9 +1,11 @@
-<div id="hero" class="hero--flat">
+<div id="hero" class="hero--flat adaptive-surface">
   <%- partial('_partial/navigation') %>
 </div>
-<main id="content" class="container content">
-  <div class="post">
-  <%- page.content %>
-  </div>
+<main id="content" class="content adaptive-surface">
+    <div class="container">
+        <div class="post">
+            <%- page.content %>
+        </div>
+    </div>
 </main>
 <%- partial('_partial/footer') %>
