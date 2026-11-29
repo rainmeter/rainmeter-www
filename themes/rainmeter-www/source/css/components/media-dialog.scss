@@ -1,0 +1,35 @@
+.media-dialog {
+    width: min(1100px, 94vw);
+    max-height: 94vh;
+    padding: 40px 20px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+}
+.media-dialog::backdrop {
+    background: #010810e8;
+}
+.dialog-close {
+    position: absolute;
+    right: 10px;
+    top: 4px;
+    background: none;
+    border: 0;
+    color: var(--text);
+    cursor: pointer;
+    padding: 6px 10px;
+}
+.dialog-content {
+    text-align: center;
+}
+.dialog-content img,
+.dialog-content video {
+    max-height: 75vh;
+    display: block;
+    margin: auto;
+}
+.media-dialog p {
+    margin: 12px 0 0;
+    font-size: 0.8rem;
+}

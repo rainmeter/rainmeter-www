@@ -1,22 +1,15 @@
-// set variables, colors and mixins
-@import "variables";
-@import "colors";
-@import "mixins";
-
-// Emit Bootstrap CSS once, after applying the theme variables.
-@import "bootstrap/scss/bootstrap";
-
-// import the base components
+// System fonts, native layouts, and only the styles this site uses.
+// Production minification is handled by PostCSS, keeping theme source readable.
 @import "base";
-@import "components/hero";
 @import "components/navigation";
-@import "components/footer";
-@import "components/badge";
+@import "components/hero";
 @import "components/block";
-
-// import the page specific components
 @import "components/features";
 @import "components/gallery";
+@import "components/resources";
+@import "components/footer";
+@import "components/media-dialog";
+@import "components/content";
 @import "components/discover";
-@import "components/release-notes";
-@import "components/404";
+@import "components/utilities";
+@import "components/responsive";

@@ -1,29 +1,13 @@
-<div id="hero" class="hero">
-  <%- partial('_partial/navigation') %>
-  <%- partial('_partial/index/intro') %>
+<div class="hero">
+    <%- partial('_partial/navigation') %>
+    <main id="content">
+        <%- partial('_partial/index/intro') %>
+        <%- partial('_partial/index/gallery') %>
+        <section class="container resources" aria-label="Rainmeter resources">
+            <%- partial('_partial/index/sub_help') %>
+            <%- partial('_partial/index/sub_discover') %>
+        </section>
+        <%- page.content %>
+    </main>
 </div>
-
-<div id="mainBlock" class="container block">
-  <div class="row">
-  <%- partial('_partial/index/downloads') %>
-  <%- partial('_partial/index/news') %>
-  </div>
-</div>
-
-<div class="divider container"></div>
-
-<div id="subBlock" class="container block">
-  <div class="row">
-    <%- partial('_partial/index/sub_help') %>
-    <%- partial('_partial/index/sub_discover') %>
-  </div>
-</div>
-
-<div class="divider container"></div>
-<%- partial('_partial/index/features') %>
-<div class="divider container"></div>
-<%- partial('_partial/index/gallery') %>
-
-<%- page.content %>
-
 <%- partial('_partial/footer') %>

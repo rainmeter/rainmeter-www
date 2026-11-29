@@ -1,0 +1,43 @@
+.text-center {
+    text-align: center;
+}
+.text-left {
+    text-align: left;
+}
+.text-right {
+    text-align: right;
+}
+.text-warning {
+    color: var(--warning-text);
+}
+.mt-3 {
+    margin-top: 1rem;
+}
+.mt-4 {
+    margin-top: 1.5rem;
+}
+.mb-0 {
+    margin-bottom: 0;
+}
+.img-fluid {
+    max-width: 100%;
+    height: auto;
+}
+.d-flex {
+    display: flex;
+}
+.justify-content-center {
+    justify-content: center;
+}
+.align-items-center {
+    align-items: center;
+}
+.error404 {
+    text-align: center;
+}
+.error404 h1 {
+    font-size: 7rem;
+}
+.floatingIcons {
+    display: none;
+}

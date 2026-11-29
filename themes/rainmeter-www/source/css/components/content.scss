@@ -1,0 +1,103 @@
+.content {
+    flex: 1;
+    padding-block: 56px 80px;
+}
+.post {
+    max-width: 900px;
+    margin: auto;
+}
+.post h2,
+.post h3 {
+    margin-top: 2rem;
+}
+.post p,
+.post li {
+    color: var(--muted);
+}
+.post b,
+.post strong {
+    color: var(--text);
+}
+.post img {
+    border-radius: 6px;
+}
+.post pre {
+    overflow: auto;
+    padding: 16px;
+    background: var(--surface);
+}
+code {
+    color: var(--code-text);
+    background: var(--code-bg);
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-size: 0.85em;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.85rem;
+}
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+}
+tr.clickable-row {
+    cursor: pointer;
+}
+tr.clickable-row:hover {
+    background: var(--surface);
+}
+.table-responsive {
+    overflow-x: auto;
+}
+.release-notes ul {
+    list-style: none;
+    padding-left: 0;
+}
+.release-notes li {
+    position: relative;
+    margin-left: 5rem;
+    padding-bottom: 0.6rem;
+}
+.badge {
+    display: inline-block;
+    padding: 3px 7px;
+    border-radius: 3px;
+    font-size: 0.6rem;
+    line-height: 1.5;
+    background: #183a51;
+    color: #b5e6f5;
+}
+.release-notes .badge {
+    position: absolute;
+    left: -5rem;
+    top: 4px;
+    width: 4rem;
+    text-align: center;
+}
+.badge-added {
+    background: #153d38;
+    color: #9bdfc4;
+}
+.badge-fixed {
+    background: #443725;
+    color: #f0d09b;
+}
+.badge-removed {
+    background: #4a2733;
+    color: #ffbdc8;
+}
+.badge-release {
+    background: #343252;
+    color: #d3cbff;
+}
+.heading-anchor {
+    opacity: 0;
+}
+.release-notes :is(h2, h3, h4):hover .heading-anchor,
+.heading-anchor:focus {
+    opacity: 1;
+}

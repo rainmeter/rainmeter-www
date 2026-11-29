@@ -1,0 +1,117 @@
+@media (max-width: 1000px) {
+    .container {
+        width: calc(100% - 48px);
+    }
+    .intro {
+        gap: 64px;
+        padding-block: 64px;
+    }
+    .intro-actions {
+        gap: 18px;
+    }
+    .gallery figcaption {
+        display: block;
+    }
+    .gallery figcaption > span {
+        display: block;
+        margin-top: 3px;
+    }
+}
+@media (max-width: 700px) {
+    .container {
+        width: calc(100% - 40px);
+    }
+    .site-header {
+        min-height: 110px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding-block: 16px;
+    }
+    .brand {
+        font-size: 1.4rem;
+    }
+    .site-header nav {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px clamp(10px, 3vw, 22px);
+    }
+    .site-header nav a {
+        font-size: 0.875rem;
+    }
+    .intro {
+        grid-template-columns: 1fr;
+        padding-block: 48px 36px;
+        gap: 56px;
+    }
+    .intro-actions {
+        gap: 24px;
+    }
+    .showcase {
+        padding-block: 12px 40px;
+    }
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+    .section-heading h2 {
+        font-size: 1.8rem;
+    }
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 14px;
+    }
+    .gallery figcaption {
+        font-size: 0.65rem;
+    }
+    .resources {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-block: 40px;
+    }
+    .credits {
+        text-align: left;
+    }
+    .post h1 {
+        font-size: 2.5rem;
+    }
+    .content {
+        padding-top: 36px;
+    }
+    .release-notes li {
+        margin-left: 0;
+        padding-top: 28px;
+    }
+    .release-notes .badge {
+        left: 0;
+        top: 3px;
+    }
+    .discover-links .row {
+        gap: 24px;
+    }
+    .discover-links .row > * {
+        flex-basis: 100%;
+    }
+    .discover .warning {
+        gap: 16px;
+    }
+    .news-post {
+        padding-block: 12px;
+    }
+    .news-post time {
+        font-size: 0.68rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

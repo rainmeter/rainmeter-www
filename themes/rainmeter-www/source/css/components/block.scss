@@ -1,153 +1,91 @@
-@import "../variables";
-@import "../colors";
-@import "../mixins";
-
-.block {
-    margin-top: 2rem;
-    margin-bottom: 2rem;
-
-    &-title {
-        font-size: 2rem;
-        font-weight: 400;
-        margin-top: 1rem;
-        margin-bottom: 1rem;
-        text-align: center;
-    }
-    &-bar {
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
-
-        @include media-breakpoint-up(lg) {
-            justify-content: flex-start;
-        }
-
-        .icon {
-            display: flex;
-            width: 2rem;
-            height: 2rem;
-            margin-right: 1rem;
-        }
-
-        .title {
-            display: flex;
-            align-items: center;
-            font-size: 1.75rem;
-            margin-bottom: 0;
-        }
-
-        .additional {
-            a {
-                text-decoration: none;
-                color: inherit;
-                margin-left: 0.2rem;
-                margin-right: 0.2rem;
-                @include transition($transition-base);
-
-                @include hover-focus-active {
-                    color: darken($text-muted, 25%) !important;
-                }
-            }
-        }
-    }
+.downloads,
+.news {
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    background: var(--panel-bg);
+    box-shadow: 0 12px 36px var(--panel-shadow);
 }
-
-.sub-block {
-    width: 100%;
-    margin: 2rem auto;
-    padding-left: calc($grid-gutter-width / 2);
-    padding-right: calc($grid-gutter-width / 2);
-
-    svg {
-        width: 200px;
-        height: 135px;
-    }
-
-    a.external-link {
-        display: block;
-        text-decoration: none;
-        overflow: hidden;
-        margin-bottom: 1rem;
-        @include transition($transition-base);
-
-        @include hover-focus-active {
-            transform: scale(1.1);
-        }
-    }
-
-    &.discover h1 {
-        color: $text-discover;
-    }
-    &.help h1 {
-        color: $text-help;
-    }
-
-    @include media-breakpoint-up(md) {
-        width: 85%;
-        margin-top: 0;
-        margin-bottom: 0;
-    }
-
-    @include media-breakpoint-up(lg) {
-        width: 45%;
-    }
+.downloads {
+    --download-icon-size: 24px;
+    --download-title-gap: 12px;
+    padding: clamp(20px, 3vw, 36px);
+    scroll-margin-top: 24px;
 }
-
-#mainBlock {
-    margin-bottom: 2rem;
+.section-label {
+    color: var(--cyan);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
 }
-
-#downloads {
+.downloads h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--download-title-gap);
+    font-size: 1.625rem;
+    margin-bottom: 4px;
+}
+.downloads h2 svg {
+    flex-shrink: 0;
+    width: var(--download-icon-size);
+    color: var(--cyan);
+}
+.download-main {
+    display: grid;
+    justify-items: start;
+    gap: 20px;
+}
+.download-main p {
+    font-size: 0.8rem;
+    margin: 0;
+    padding-inline-start: calc(var(--download-icon-size) + var(--download-title-gap));
+}
+.download-main .btn {
+    justify-self: stretch;
+    min-height: 56px;
+    font-size: 1rem;
     text-align: center;
-    margin-bottom: 1rem;
-
-    @include media-breakpoint-up(lg) {
-        text-align: left;
-        margin-bottom: 0;
-    }
-
-    .btn.btn-primary.disabled {
-        background: $gray-800;
-        border-color: $gray-800;
-        cursor: none;
-    }
-
-    .downloads {
-        &-info {
-            margin-bottom: 0.5rem;
-
-            p {
-                margin-bottom: 0;
-            }
-
-            .icon {
-                width: 1.5rem;
-                height: 1.5rem;
-                margin-right: 1rem;
-            }
-        }
-    }
-    .row.additional {
-        .col {
-            border-right: 1px solid rgba($black, 0.1);
-
-            &:last-child {
-                border-right: none;
-            }
-        }
-    }
+    transition: none;
 }
-
-#news {
-    text-align: center;
-
-    @include media-breakpoint-up(lg) {
-        text-align: left;
-
-        .group {
-            overflow-x: hidden;
-            overflow-y: scroll;
-        }
-    }
+.download-main .btn:hover {
+    transform: none;
+}
+.download-main .btn-primary {
+    background: linear-gradient(145deg, #b2eafa, #86def7);
+    border-color: #86def7;
+}
+.download-main .btn-primary:hover {
+    background: linear-gradient(145deg, #b2eafa, #86def7);
+    filter: brightness(1.06);
+}
+.download-links {
+    display: flex;
+    gap: 24px;
+    margin-top: 25px;
+    font-size: 0.75rem;
+}
+.download-links a {
+    color: var(--muted);
+}
+.news {
+    padding: 20px;
+}
+.news-post {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 12px;
+    padding-block: 7px;
+    color: var(--text);
+    font-size: 0.75rem;
+    border-bottom: 1px solid var(--line);
+}
+.news-post:last-child {
+    border-bottom: 0;
+}
+.news-post time {
+    font-size: 0.62rem;
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
 }

@@ -1,0 +1,16 @@
+.resources {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    border-top: 1px solid var(--line);
+    padding-block: 56px 70px;
+}
+.resources h2 {
+    font-size: 1.5rem;
+}
+.resources h2 a {
+    color: var(--text);
+}
+.resources p {
+    color: var(--muted);
+}

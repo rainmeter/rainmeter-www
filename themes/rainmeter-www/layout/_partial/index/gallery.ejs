@@ -1,35 +1,41 @@
-<div id="showcaseBlock" class="container block">
-  <h1 class="block-title">Community Showcase</h1>
-  <p class="text-center text-muted mb-4">Here's a small collection of creative desktops made by the Rainmeter community.</p>
-  <div class="row gallery">
-  <% theme.gallery.forEach(function(gallery, i) { %>
-      <% var caption = `<a href='${gallery.link}' alt='${gallery.title} by ${gallery.author}'><b>${gallery.title}</b> by ${gallery.author}</a>` %>
+<section id="showcaseBlock" class="container showcase" aria-labelledby="showcase-title">
+    <div class="section-heading">
+        <div>
 
-      <% if (gallery.type === 'image') { %>
-        <a class="col-12 col-md-4" data-fancybox="gallery" data-caption="<%= caption %>" href="<%- gallery.content %>">
-          <img data-src="<%- gallery.thumbnailURL %>" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload="lzld(this)" alt="<%- gallery.title %> by <%- gallery.author %>">
+            <h2 id="showcase-title">Community Showcase</h2>
+            <p class="muted">Here's a small collection of creative desktops made by the Rainmeter community.</p>
+        </div>
+        <a class="text-link" href="/discover/">Discover more
         </a>
-      <% } %>
-      <% if (gallery.type === 'video') { %>
-        <a class="col-12 col-md-4" data-fancybox="gallery" data-src="#video<%=i%>" data-caption="<%= caption %>">
-          <img data-src="<%- gallery.thumbnailURL %>" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload="lzld(this)" alt="<%- gallery.title %> by <%- gallery.author %>">
-        </a>
-        <video class="fancybox-video" id="video<%=i%>" loop muted controls preload="none">
-          <source src="<%- gallery.content %>" type="video/webm">
-          <source src="<%- gallery.content %>" type="video/mp4">
-          Your browser does not support HTML5 videos.
-        </video>
-      <% } %>
-      <% if (gallery.type === 'youtube') { %>
-        <a class="col-12 col-md-4" data-fancybox="gallery" data-caption="<%= caption %>" href="<%- gallery.content %>&amp;autoplay=1&amp;rel=0&amp;showinfo=0&amp;mute=1">
-          <img data-src="<%- gallery.thumbnailURL %>" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload="lzld(this)" alt="<%- gallery.title %> by <%- gallery.author %>">
-        </a>
-      <% } %>
-      <% if (gallery.type === 'vimeo') { %>
-        <a class="col-12 col-md-4" data-fancybox="gallery" data-caption="<%= caption %>" href="<%- gallery.content %>">
-          <img data-src="<%- gallery.thumbnailURL %>" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload="lzld(this)" alt="<%- gallery.title %> by <%- gallery.author %>">
-        </a>
-      <% } %>
-  <% }) %>
-  </div>
-</div>
+    </div>
+    <div class="gallery">
+        <% theme.gallery.forEach(function(item) { %>
+        <figure>
+            <a class="gallery-media" href="<%= item.content %>"
+                <% if (item.type === 'image' || item.type === 'video') { %>data-media="<%= item.type %>"
+                data-title="<%= item.title %>" data-author="<%= item.author %>" data-credit="<%= item.link %>" <% } %>>
+                <img src="/<%= item.thumbnailURL %>" loading="lazy" decoding="async" width="400" height="225"
+                    alt="<%= item.title %> by <%= item.author %>">
+                <% if (item.type === 'video') { %>
+                <span class="play-icon" aria-label="Play video">▶</span>
+                <% } %>
+            </a>
+            <figcaption>
+                <a href="<%= item.link %>">
+                    <%= item.title %>
+                </a>
+                <span>by
+                    <%= item.author %>
+                </span>
+            </figcaption>
+        </figure>
+        <% }) %>
+    </div>
+</section>
+<dialog class="media-dialog" aria-label="Community showcase">
+    <button class="dialog-close" aria-label="Close showcase">✕</button>
+    <div class="dialog-content"></div>
+    <p>
+        <a class="dialog-credit"></a>
+    </p>
+</dialog>
