@@ -49,7 +49,7 @@
 .features-list strong {
     color: var(--text);
 }
-@media (prefers-color-scheme: light) {
+@include light-theme {
     .features-icon.fast {
         color: #935b00;
     }

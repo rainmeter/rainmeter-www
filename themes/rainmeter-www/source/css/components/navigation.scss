@@ -1,5 +1,6 @@
 .site-header-band {
     background-color: var(--header-bg);
+    border-block-end: 1px solid color-mix(in srgb, var(--line) 30%, transparent);
 }
 .site-header {
     display: flex;
@@ -42,4 +43,16 @@
 .site-header nav a[aria-current] {
     color: var(--cyan);
     font-weight: 600;
+}
+
+.brand img.brand-light {
+    display: none;
+}
+@include light-theme {
+    .brand img.brand-dark {
+        display: none;
+    }
+    .brand img.brand-light {
+        display: block;
+    }
 }

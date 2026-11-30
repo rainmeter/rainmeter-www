@@ -1,27 +1,34 @@
+.content:has(> .discover) {
+    padding-block-end: 80px;
+}
 .discover-entry {
     margin-bottom: 50px;
 }
 .discover-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
     gap: 24px;
-    margin-bottom: 40px;
 }
-.discover-grid > div {
+.discover-stack {
+    display: grid;
+    gap: 24px;
+}
+.discover-card {
     border: 1px solid var(--panel-border);
     border-radius: 12px;
     box-shadow: 0 12px 36px var(--panel-shadow);
     background: var(--panel-bg);
-    padding: clamp(20px, 3vw, 36px);
+    padding: clamp(14px, 2vw, 22px);
 }
-.discover-grid > div > p:last-child {
+.discover-card > p:last-child {
     margin-bottom: 0;
 }
-.discover-grid > div > .external-link {
+.discover-card > .external-link {
     display: flex;
     align-items: center;
-    gap: 16px;
-    margin-bottom: 20px;
+    gap: 12px;
+    margin-bottom: 12px;
 }
 .discover-grid h3 {
     margin: 0;

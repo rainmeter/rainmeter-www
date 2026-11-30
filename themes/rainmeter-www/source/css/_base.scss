@@ -1,3 +1,14 @@
+@mixin light-theme {
+    :root[data-theme="light"] {
+        @content;
+    }
+    @media (prefers-color-scheme: light) {
+        :root:not([data-theme]) {
+            @content;
+        }
+    }
+}
+
 :root {
     color-scheme: dark;
     --bg: #071222;
@@ -14,6 +25,7 @@
     --action-border: rgb(29 165 223 / 40%);
     --action-hover: rgb(29 165 223 / 10%);
     --header-bg: rgb(45 131 220 / 4%);
+    --footer-bg: rgb(0 0 0 / 15%);
     --panel-border: rgb(154 229 254 / 14%);
     --panel-bg: linear-gradient(145deg, rgb(29 165 223 / 8%), rgb(0 64 153 / 14%));
     --panel-shadow: rgb(0 0 0 / 14%);
@@ -21,29 +33,28 @@
     --code-bg: #14283f;
     --code-text: #bfdfff;
 }
-@media (prefers-color-scheme: light) {
-    :root {
-        color-scheme: light;
-        --bg: #eaf4fd;
-        --bg-glow-left: rgb(45 131 220 / 3%);
-        --bg-glow-right: rgb(29 116 210 / 6%);
-        --surface: #fff;
-        --line: #cad9e6;
-        --text: #102334;
-        --muted: #30485e;
-        --cyan: #0871ae;
-        --primary-button-bg: #86def7;
-        --link-hover: #004099;
-        --action-border: #5886a0;
-        --action-hover: #e4f2fb;
-        --header-bg: rgb(0 64 153 / 6%);
-        --panel-border: #c3d9e9;
-        --panel-bg: linear-gradient(145deg, #f7fcff, #e8f3fa);
-        --panel-shadow: rgb(0 64 80 / 8%);
-        --warning-text: #795015;
-        --code-bg: #e2edf6;
-        --code-text: #154969;
-    }
+@include light-theme {
+    color-scheme: light;
+    --bg: #eaf4fd;
+    --bg-glow-left: rgb(45 131 220 / 3%);
+    --bg-glow-right: rgb(29 116 210 / 6%);
+    --surface: #fff;
+    --line: #cad9e6;
+    --text: #102334;
+    --muted: #30485e;
+    --cyan: #0871ae;
+    --primary-button-bg: #86def7;
+    --link-hover: #004099;
+    --action-border: #5886a0;
+    --action-hover: #e4f2fb;
+    --header-bg: rgb(0 64 153 / 6%);
+    --footer-bg: rgb(0 64 153 / 4%);
+    --panel-border: #c3d9e9;
+    --panel-bg: linear-gradient(145deg, #f7fcff, #e8f3fa);
+    --panel-shadow: rgb(0 64 80 / 8%);
+    --warning-text: #795015;
+    --code-bg: #e2edf6;
+    --code-text: #154969;
 }
 * {
     box-sizing: border-box;

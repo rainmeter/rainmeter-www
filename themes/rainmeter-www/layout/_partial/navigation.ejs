@@ -1,10 +1,8 @@
 <header class="site-header-band">
     <div class="container site-header">
         <a class="brand" href="/" aria-label="Rainmeter home">
-            <picture>
-                <source media="(prefers-color-scheme: light)" srcset="/img/rainmeter-logo-light.svg">
-                <img src="/img/rainmeter-logo.svg" width="230" height="60" alt="Rainmeter">
-            </picture>
+            <img class="brand-dark" src="/img/rainmeter-logo.svg" width="230" height="60" alt="Rainmeter">
+            <img class="brand-light" src="/img/rainmeter-logo-light.svg" width="230" height="60" alt="Rainmeter">
         </a>
         <nav aria-label="Main navigation">
             <% for (var label in theme.menu) { var item = theme.menu[label]; %>

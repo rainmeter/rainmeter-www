@@ -12,14 +12,22 @@
     <meta property="og:site_name" content="Rainmeter">
     <meta property="og:type" content="website">
     <title><% if (page.title) { %><%= page.title %> - <% } %>Rainmeter, desktop customization tool</title>
-    <link rel="stylesheet" href="/css/style.css?v=17">
+    <script>
+        try {
+            const theme = localStorage.getItem("rainmeter-www-theme");
+            if (theme === "dark" || theme === "light") {
+                document.documentElement.dataset.theme = theme;
+            }
+        } catch {}
+    </script>
+    <link rel="stylesheet" href="/css/style.css?v=30">
     <link rel="shortcut icon" href="/favicon.ico?v=2">
 </head>
 
 <body>
     <a class="skip-link" href="#content">Skip to content</a>
     <%- body %>
-    <script src="/js/main.js?v=2" defer></script>
+    <script src="/js/main.js?v=4" defer></script>
 </body>
 
 </html>
