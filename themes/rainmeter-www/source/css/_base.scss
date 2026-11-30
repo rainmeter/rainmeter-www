@@ -1,24 +1,25 @@
 :root {
     color-scheme: dark;
-    --bg: #06131f;
+    --bg: #071222;
     --bg-glow-left: rgb(0 64 153 / 7%);
     --bg-glow-right: rgb(0 64 153 / 18%);
-    --surface: #0b2032;
-    --line: #1b3447;
-    --text: #e8f4fa;
-    --muted: #9aafbf;
-    --cyan: #6dc3db;
+    --surface: #0d1d33;
+    --line: #20344e;
+    --text: #eaf2fc;
+    --muted: #9eafc6;
+    /* Accent and tint colors come from the dark wordmark SVG gradient stops. */
+    --cyan: #1da5df;
     --primary-button-bg: var(--cyan);
     --link-hover: #45c3ed;
-    --action-border: rgb(109 195 219 / 40%);
-    --action-hover: rgb(109 195 219 / 10%);
+    --action-border: rgb(29 165 223 / 40%);
+    --action-hover: rgb(29 165 223 / 10%);
     --header-tint: rgb(0 0 0 / 15%);
     --panel-border: rgb(154 229 254 / 14%);
     --panel-bg: linear-gradient(145deg, rgb(29 165 223 / 8%), rgb(0 64 153 / 14%));
     --panel-shadow: rgb(0 0 0 / 14%);
     --warning-text: #dfc49a;
-    --code-bg: #112a3c;
-    --code-text: #b5e6f5;
+    --code-bg: #14283f;
+    --code-text: #bfdfff;
 }
 @media (prefers-color-scheme: light) {
     :root {
