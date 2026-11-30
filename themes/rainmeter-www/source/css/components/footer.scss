@@ -5,7 +5,7 @@
     border-block-start: 1px solid color-mix(in srgb, var(--line) 30%, transparent);
     color: var(--muted);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 400;
 }
 .footer-row {
     display: flex;
@@ -23,7 +23,6 @@
     background: transparent;
     color: inherit;
     font: inherit;
-    font-weight: 400;
     cursor: pointer;
 }
 .theme-toggle:hover {
