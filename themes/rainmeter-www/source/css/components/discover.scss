@@ -16,9 +16,9 @@
 }
 .discover-card {
     border: 1px solid var(--panel-border);
-    border-radius: 12px;
+    border-radius: 4px;
     box-shadow: 0 12px 36px var(--panel-shadow);
-    background: var(--panel-bg);
+    background: var(--surface);
     padding: clamp(14px, 2vw, 22px);
 }
 .discover-card > p:last-child {
@@ -47,8 +47,8 @@
 .discover-icon {
     display: block;
     flex-shrink: 0;
-    width: 32px;
-    height: 32px;
+    width: 24px;
+    height: 24px;
     color: var(--cyan);
 }
 .discover .warning {

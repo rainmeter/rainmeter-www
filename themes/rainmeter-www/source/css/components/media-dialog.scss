@@ -1,9 +1,9 @@
 .media-dialog {
     width: min(1100px, 94vw);
     max-height: 94vh;
-    padding: 40px 20px 12px;
+    padding: 6px 20px 12px;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 4px;
     background: var(--bg);
     color: var(--text);
 }
@@ -11,14 +11,19 @@
     background: #010810e8;
 }
 .dialog-close {
-    position: absolute;
-    right: 10px;
-    top: 4px;
+    display: block;
+    min-width: 44px;
+    min-height: 44px;
+    margin-inline-start: auto;
     background: none;
     border: 0;
     color: var(--text);
     cursor: pointer;
     padding: 6px 10px;
+}
+.dialog-close:focus-visible {
+    outline-offset: -4px;
+    border-radius: 4px;
 }
 .dialog-content {
     text-align: center;

@@ -1,4 +1,5 @@
 .site-header-band {
+    padding-block-start: env(safe-area-inset-top);
     background-color: var(--header-bg);
     border-block-end: 1px solid color-mix(in srgb, var(--line) 30%, transparent);
 }

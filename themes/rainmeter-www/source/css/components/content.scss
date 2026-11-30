@@ -19,7 +19,7 @@
     color: var(--text);
 }
 .post img {
-    border-radius: 6px;
+    border-radius: 4px;
 }
 .post pre {
     overflow: auto;
@@ -30,7 +30,7 @@ code {
     color: var(--code-text);
     background: var(--code-bg);
     padding: 2px 5px;
-    border-radius: 3px;
+    border-radius: 2px;
     font-size: 0.85em;
 }
 table {
@@ -59,7 +59,7 @@ td {
 .badge {
     display: inline-block;
     padding: 3px 7px;
-    border-radius: 3px;
+    border-radius: 2px;
     font-size: 0.6rem;
     line-height: 1.5;
     background: #183a51;

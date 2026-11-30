@@ -12,8 +12,6 @@
 :root {
     color-scheme: dark;
     --bg: #071222;
-    --bg-glow-left: rgb(0 64 153 / 7%);
-    --bg-glow-right: rgb(0 64 153 / 18%);
     --surface: #0d1d33;
     --line: #20344e;
     --text: #eaf2fc;
@@ -24,11 +22,9 @@
     --link-hover: #45c3ed;
     --action-border: rgb(29 165 223 / 40%);
     --action-hover: rgb(29 165 223 / 10%);
-    --header-bg: rgb(45 131 220 / 4%);
-    --footer-bg: rgb(0 0 0 / 15%);
-    --panel-border: rgb(154 229 254 / 14%);
-    --panel-bg: linear-gradient(145deg, rgb(29 165 223 / 8%), rgb(0 64 153 / 14%));
-    --panel-shadow: rgb(0 0 0 / 14%);
+    --header-bg: color-mix(in srgb, #2d83dc 4%, var(--bg));
+    --panel-border: rgb(154 229 254 / 10%);
+    --panel-shadow: rgb(0 0 0 / 10%);
     --warning-text: #dfc49a;
     --code-bg: #14283f;
     --code-text: #bfdfff;
@@ -36,8 +32,6 @@
 @include light-theme {
     color-scheme: light;
     --bg: #eaf4fd;
-    --bg-glow-left: rgb(45 131 220 / 3%);
-    --bg-glow-right: rgb(29 116 210 / 6%);
     --surface: #fff;
     --line: #cad9e6;
     --text: #102334;
@@ -47,11 +41,9 @@
     --link-hover: #004099;
     --action-border: #5886a0;
     --action-hover: #e4f2fb;
-    --header-bg: rgb(0 64 153 / 6%);
-    --footer-bg: rgb(0 64 153 / 4%);
-    --panel-border: #c3d9e9;
-    --panel-bg: linear-gradient(145deg, #f7fcff, #e8f3fa);
-    --panel-shadow: rgb(0 64 80 / 8%);
+    --header-bg: color-mix(in srgb, #004099 6%, var(--bg));
+    --panel-border: #d5e3ef;
+    --panel-shadow: rgb(0 64 80 / 6%);
     --warning-text: #795015;
     --code-bg: #e2edf6;
     --code-text: #154969;
@@ -60,15 +52,16 @@
     box-sizing: border-box;
 }
 html {
+    background-color: var(--header-bg);
     scroll-behavior: smooth;
     scroll-padding-top: 24px;
 }
+
 body {
     margin: 0;
-    background:
-        radial-gradient(ellipse 46% 360px at left top, var(--bg-glow-left), transparent),
-        radial-gradient(ellipse 65% 480px at 83% 190px, var(--bg-glow-right), transparent 85%),
-        var(--bg);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    background: var(--bg);
     color: var(--text);
     font:
         16px/1.65 -apple-system,
@@ -154,7 +147,7 @@ hr {
     gap: 28px;
     min-height: 48px;
     padding: 11px 22px;
-    border-radius: 6px;
+    border-radius: 4px;
     border: 1px solid var(--line);
     font-weight: 650;
     font-size: 0.875rem;

@@ -1,7 +1,8 @@
 .footer {
     margin-top: auto;
     padding-block: 1.5rem;
-    background-color: var(--footer-bg);
+    padding-block-end: calc(1.5rem + env(safe-area-inset-bottom));
+    background-color: var(--header-bg);
     border-block-start: 1px solid color-mix(in srgb, var(--line) 30%, transparent);
     color: var(--muted);
     font-size: 0.8rem;

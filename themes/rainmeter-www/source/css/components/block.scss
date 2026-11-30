@@ -1,8 +1,8 @@
 .downloads {
     border: 1px solid var(--panel-border);
-    border-radius: 12px;
+    border-radius: 4px;
     box-shadow: 0 12px 36px var(--panel-shadow);
-    background: var(--panel-bg);
+    background: var(--surface);
     --download-icon-size: 24px;
     --download-title-gap: 12px;
     padding: clamp(20px, 3vw, 36px);
