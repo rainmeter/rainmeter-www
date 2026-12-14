@@ -11,13 +11,13 @@ title: 'Rainmeter 5.0 Changes'
 		<hr>
 		<p>Rainmeter 5.0 is our biggest release in years, packed with new features and optimizations. From crisp skins on high-DPI displays and a refreshed dark mode interface to faster performance and more powerful tools for skin authors, there's something for everyone.</p>
 		<div class="text-center my-4">
-			<a class="btn btn-primary btn-lg d-inline-flex align-items-center" href="https://github.com/rainmeter/rainmeter/releases/download/v5.0.0.5381/Rainmeter-5.0.0.5381-RC6.exe" role="button">
+			<a class="btn btn-primary btn-lg d-inline-flex align-items-center" href="https://github.com/rainmeter/rainmeter/releases/download/v5.0.0.5382/Rainmeter-5.0.0.5382-RC7.exe" role="button">
 				<svg class="mr-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 					<path d="M3 17v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"></path>
 					<polyline points="7 9 12 14 17 9"></polyline>
 					<line x1="12" y1="14" x2="12" y2="2"></line>
 				</svg>
-				Download Rainmeter 5.0 RC6
+				Download Rainmeter 5.0 RC7
 			</a>
 			<p class="text-muted mt-3 mb-0"><time datetime="2026-12-14">December 14, 2026</time></p>
 		</div>
@@ -49,7 +49,7 @@ title: 'Rainmeter 5.0 Changes'
 			<li><span class="badge badge-added">Added</span><b>High-DPI scaling:</b> Skins now follow each monitor’s DPI scaling. They redraw at the right size when you move them between monitors or change your display settings. See <a href="https://docs-v5.rainmeter.net/manual/scale-and-zoom/">Scale and Zoom</a>.</li>
 			<li><span class="badge badge-added">Added</span><b>Skin zoom:</b> You can now zoom each skin from 10% to 500% using the skin context menu, Manage's Skins tab, or the skin's <code>Zoom</code> setting in Rainmeter.ini. See <a href="https://docs-v5.rainmeter.net/manual/scale-and-zoom/">Scale and Zoom</a>.</li>
 			<li><span class="badge badge-added">Added</span><b>Default zoom:</b> You can now set a <b>Default zoom</b> in Manage’s Settings tab. Enable <b>Force</b> to apply it to all skins and prevent individual zoom changes. These settings use <code>DefaultZoom</code> and <code>ForceDefaultZoom</code> in Rainmeter.ini.</li>
-			<li><span class="badge badge-added">Added</span><b>Multiple skin selection:</b> You can now select several skins by holding CTRL-ALT and clicking them. Move them together, drag their edges or corners to resize them, or change their settings through a shared context menu. Selected skins keep their spacing when you drag them between monitors with different scaling. If two skins share an edge, you can drag either one and their edges stay together as they cross. You can drag even a very small selected skin by its center. See <a href="https://docs-v5.rainmeter.net/manual/arranging-skins/#Multiple">Arranging Skins</a>.</li>
+			<li><span class="badge badge-added">Added</span><b>Multiple skin selection:</b> You can now select several skins by holding CTRL-ALT and clicking them. Move them together, drag their edges or corners to resize them, or change their settings through a shared context menu. Selected skins keep their spacing when you drag them between monitors with different scaling. If two skins share an edge, they stay together whether you drag either skin or move them with the arrow keys. You can drag even a very small selected skin by its center. See <a href="https://docs-v5.rainmeter.net/manual/arranging-skins/#Multiple">Arranging Skins</a>.</li>
 			<li><span class="badge badge-added">Added</span><b>Display changes:</b> The <a href="https://docs-v5.rainmeter.net/manual/skins/rainmeter-section/#OnDisplayMetricsChangeAction">OnDisplayMetricsChangeAction</a> action now runs when any display’s layout, resolution, or scaling changes.</li>
 			<li><span class="badge badge-changed">Changed</span><b>Coordinates:</b> Skin layouts and built-in position and size values now use logical coordinates to account for DPI scaling. New variables let you read physical pixel values and zoomed sizes too. See <a href="https://docs-v5.rainmeter.net/manual/variables/built-in-variables/#SkinVariables">Skin variables</a>.</li>
 			<li><span class="badge badge-fixed">Fixed</span><b>Manage coordinates:</b> Snapping and screen limits no longer overwrite the X or Y position as you type in Manage. When you leave the field, it shows the skin’s actual position.</li>
