@@ -11,9 +11,9 @@
         <span>
             <%= news.title %>
         </span>
-        <time>
-            <%= news.date %>
-        </time>
+        <% if (news.date) { %>
+            <time><%= news.date %></time>
+        <% } %>
     </a>
     <% }) %>
 </section>

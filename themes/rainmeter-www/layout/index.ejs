@@ -2,7 +2,9 @@
     <%- partial('_partial/navigation') %>
     <main id="content">
         <%- partial('_partial/index/intro') %>
-        <%- partial('_partial/index/gallery') %>
+        <% if (theme.showcase) { %>
+            <%- partial('_partial/index/gallery') %>
+        <% } %>
         <section class="container resources" aria-label="Rainmeter resources">
             <%- partial('_partial/index/sub_help') %>
             <%- partial('_partial/index/sub_discover') %>
