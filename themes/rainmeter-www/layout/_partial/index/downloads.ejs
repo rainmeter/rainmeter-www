@@ -7,8 +7,15 @@
         <span>Rainmeter <%= theme.downloads.versionName.replace(' Release', '') %></span>
     </h2>
     <div class="download-main">
-        <% if (theme.downloads.date) { %>
-            <p class="muted"><%= theme.downloads.date %></p>
+        <% const mirror = theme.downloads.enabled && theme.downloads.mirrorURL; %>
+        <% if (theme.downloads.date || mirror) { %>
+            <p class="muted">
+                <%= theme.downloads.date %>
+                <% if (mirror) { %>
+                    <% if (theme.downloads.date) { %>·<% } %>
+                    <a href="<%= mirror %>">Download mirror</a>
+                <% } %>
+            </p>
         <% } %>
         <% if (theme.downloads.enabled) { %>
             <a class="btn btn-primary" href="<%= theme.downloads.downloadURL %>">Download</a>
