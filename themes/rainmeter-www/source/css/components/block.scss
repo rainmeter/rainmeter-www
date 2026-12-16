@@ -11,7 +11,9 @@
 .downloads h2 {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: var(--download-title-gap);
+    text-align: center;
     font-size: 1.625rem;
     margin-bottom: 4px;
 }
@@ -29,7 +31,8 @@
 .download-main p {
     font-size: 0.8rem;
     margin: 0;
-    padding-inline-start: calc(var(--download-icon-size) + var(--download-title-gap));
+    justify-self: center;
+    text-align: center;
 }
 .download-main .btn.release-notes-button {
     min-height: 44px;
