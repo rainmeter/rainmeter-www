@@ -7,27 +7,15 @@
         <span>Rainmeter <%= theme.downloads.versionName.replace(' Release', '') %></span>
     </h2>
     <div class="download-main">
-        <% const mirror = theme.downloads.enabled && theme.downloads.mirrorURL; %>
-        <% if (theme.downloads.date || mirror) { %>
-            <p class="muted">
-                <%= theme.downloads.date %>
-                <% if (mirror) { %>
-                    <% if (theme.downloads.date) { %>·<% } %>
-                    <a href="<%= mirror %>">Download mirror</a>
-                <% } %>
-            </p>
-        <% } %>
+        <p class="muted">
+            <%= theme.downloads.date %> · <a href="<%= theme.downloads.releaseNotesURL %>">Release Notes</a>
+        </p>
         <% if (theme.downloads.enabled) { %>
             <a class="btn btn-primary" href="<%= theme.downloads.downloadURL %>">Download</a>
         <% } else { %>
             <span class="btn" aria-disabled="true">Download unavailable</span>
         <% } %>
-        <a class="btn release-notes-button" href="<%= theme.downloads.releaseNotesURL %>">Release Notes</a>
     </div>
-    <p class="download-compatibility">
-        Requires 64-bit Windows 10 (version 1903 or later) or Windows 11.
-        <a href="/legacy/">Older Windows or 32-bit Windows?</a>
-    </p>
     <div class="download-links">
         <a href="https://docs.rainmeter.net/history">Version History</a>
         <a href="https://builds.rainmeter.net/">Old Downloads</a>

@@ -11,9 +11,7 @@
 .downloads h2 {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: var(--download-title-gap);
-    text-align: center;
     font-size: 1.625rem;
     margin-bottom: 4px;
 }
@@ -25,24 +23,15 @@
 .download-main {
     display: grid;
     justify-items: start;
-    margin-top: 12px;
-    gap: 12px;
+    gap: 20px;
 }
 .download-main p {
     font-size: 0.8rem;
     margin: 0;
-    justify-self: center;
-    text-align: center;
+    padding-inline-start: calc(var(--download-icon-size) + var(--download-title-gap));
 }
-.download-main .btn.release-notes-button {
-    min-height: 44px;
-    font-size: 0.875rem;
-    color: var(--cyan);
-    border-color: var(--action-border);
-}
-.download-main .btn.release-notes-button:hover {
-    background: var(--action-hover);
-    border-color: var(--cyan);
+.download-main p a {
+    white-space: nowrap;
 }
 @media (max-width: 380px) {
     .downloads {
@@ -70,23 +59,11 @@
 .download-main .btn-primary:hover {
     filter: brightness(1.06);
 }
-.download-compatibility {
-    margin: 16px 0 0;
-    color: var(--muted);
-    font-size: 0.875rem;
-    line-height: 1.5;
-}
-.download-compatibility a {
-    display: block;
-    margin-top: 6px;
-    text-align: center;
-    font-weight: 600;
-}
 .download-links {
     display: flex;
     justify-content: space-between;
     gap: 24px;
-    margin-top: 18px;
+    margin-top: 25px;
     font-size: 0.75rem;
 }
 .download-links a {
