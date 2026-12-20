@@ -22,12 +22,62 @@ title: 'Rainmeter 5.0 Changes'
 			<p class="text-muted mt-3 mb-0"><time datetime="2026-12-14">December 14, 2026</time></p>
 		</div>
 		<h2 id="Highlights">Highlights <a class="heading-anchor" href="#Highlights" aria-label="Link to Highlights">#</a></h2>
-		<p class="feature"><span aria-hidden="true">🔍</span> <b>High-DPI support and skin zoom:</b> Skins now look crisp on high-DPI displays, including 4K monitors. You can also zoom each skin to make it smaller or larger. See <a href="#Scaling">Scaling and zoom details</a>.</p>
-		<p class="feature"><span aria-hidden="true">🌙</span> <b>Dark mode UI:</b> Rainmeter’s dialogs, context menus, and skin tooltips now support dark mode. Choose Auto, Light, or Dark in Manage’s Settings tab.</p>
-		<p class="feature"><span aria-hidden="true">⚡</span> <b>Performance:</b> Rainmeter now runs faster and uses memory more efficiently. Depending on your skins, you may see much lower CPU, GPU, and memory usage.</p>
-		<p class="feature"><span aria-hidden="true">💤</span> <b>Optimized invisible skin updates:</b> Rainmeter now skips drawing skins that are hidden from view. Skin authors can save even more resources by updating hidden skins less often. <a href="https://docs-v5.rainmeter.net/manual/skins/rainmeter-section/#InvisibleUpdates">See details</a>.</p>
-		<p class="feature"><span aria-hidden="true">🐛</span> <b>New Debug dialog:</b> The new Debug dialog lets you inspect skins, watch expressions, and check display and network details. It can also refresh skins automatically when their files change. <a href="#Interface">See details</a>.</p>
-		<p class="feature"><span aria-hidden="true">🛠️</span> <b>More tools for skin authors:</b> Add editable text fields with the new <a href="https://docs-v5.rainmeter.net/manual/meters/textedit/">TextEdit meter</a> and scalable vector images with the new <a href="https://docs-v5.rainmeter.net/manual/meters/svg/">SVG meter</a>. Other additions include built-in versions of bundled plugins, JSON support in WebParser, <a href="#Lua">Lua Unicode functions</a>, and more commands to control skins, meters, and measures.</p>
+		<div class="release-highlights">
+			<div>
+				<h3>
+					<svg class="highlight-icon zoom" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6M7 10h6m-3-3v6"/>
+					</svg>
+					High-DPI support and skin zoom
+				</h3>
+				<p>Skins stay crisp on high-DPI displays, including 4K monitors. <a href="#Scaling">Zoom each skin</a> from 10% to 500% to get the size you want.</p>
+			</div>
+			<div>
+				<h3>
+					<svg class="highlight-icon moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14ZM17 3v6m-3-3h6"/>
+					</svg>
+					Dark mode
+				</h3>
+				<p>Rainmeter’s dialogs, context menus, and skin tooltips now support dark mode. Go to <b>Manage → Settings</b> and choose Auto, Light, or Dark.</p>
+			</div>
+			<div>
+				<h3>
+					<svg class="highlight-icon gauge" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<path d="M3.5 18a10 10 0 1 1 17 0ZM12 14l5-6M5 13h1m1-5 1 1m4-4v1m6 7h1"/>
+					</svg>
+					Performance
+				</h3>
+				<p>Rainmeter now runs faster and uses memory more efficiently. Depending on your skins, you may see much lower CPU, GPU, and memory usage.</p>
+			</div>
+			<div>
+				<h3>
+					<svg class="highlight-icon hidden-skin" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<path d="M3 3l18 18M9 5.5Q10.5 5 12 5q6 0 10 7-1 2-3 4M6 6.5Q3.5 8.5 2 12q4 7 10 7 3 0 5-1.5M10 10a3 3 0 0 0 4 4"/>
+					</svg>
+					Optimized invisible skin updates
+				</h3>
+				<p>Rainmeter now skips drawing skins that are hidden from view. Skin authors can slow down updates or pause them with <code>Invisible 0</code>. <a href="https://docs-v5.rainmeter.net/manual/skins/rainmeter-section/#InvisibleUpdates">See details</a>.</p>
+			</div>
+			<div class="debug-highlight">
+				<h3>
+					<svg class="highlight-icon bug" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<path d="M7 12a5 5 0 0 1 10 0v4a5 5 0 0 1-10 0Zm2-4V6a3 3 0 0 1 6 0v2M9 4 7 2m8 2 2-2M7 11 3 8m14 3 4-3M3 14h4m10 0h4M7 17l-4 3m14-3 4 3m-9-6v7"/>
+					</svg>
+					New Debug dialog
+				</h3>
+				<p>The new Debug dialog lets you inspect skins, watch expressions, and check display and network details. It can also refresh skins automatically when their files change. <a href="#Interface">See details</a>.</p>
+			</div>
+			<div>
+				<h3>
+					<svg class="highlight-icon code" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
+					</svg>
+					More tools for skin authors
+				</h3>
+				<p>Add editable text fields with the new <a href="https://docs-v5.rainmeter.net/manual/meters/textedit/">TextEdit meter</a> and scalable vector images with the new <a href="https://docs-v5.rainmeter.net/manual/meters/svg/">SVG meter</a>. Other additions include built-in versions of bundled plugins, <a href="https://docs-v5.rainmeter.net/manual/measures/webparser/jsonpointer/">JSON support in WebParser</a>, <a href="#Lua">Lua Unicode functions</a>, and more commands to control skins, meters, and measures.</p>
+			</div>
+		</div>
 	</div>
 	<div class="changelog">
 		<h2 id="Changes">Changes in Rainmeter 5.0 <a class="heading-anchor" href="#Changes" aria-label="Link to Changes in Rainmeter 5.0">#</a></h2>
@@ -47,8 +97,8 @@ title: 'Rainmeter 5.0 Changes'
 		<h3 id="Scaling">Scaling, zoom, and arranging skins <a class="heading-anchor" href="#Scaling" aria-label="Link to Scaling, zoom, and arranging skins">#</a></h3>
 		<ul>
 			<li><span class="badge badge-added">Added</span><b>High-DPI scaling:</b> Skins now follow each monitor’s DPI scaling. They redraw at the right size when you move them between monitors or change your display settings. See <a href="https://docs-v5.rainmeter.net/manual/scale-and-zoom/">Scale and Zoom</a>.</li>
-			<li><span class="badge badge-added">Added</span><b>Skin zoom:</b> You can now zoom each skin from 10% to 500% using the skin context menu, Manage's Skins tab, or the skin's <code>Zoom</code> setting in Rainmeter.ini. See <a href="https://docs-v5.rainmeter.net/manual/scale-and-zoom/">Scale and Zoom</a>.</li>
-			<li><span class="badge badge-added">Added</span><b>Default zoom:</b> You can now set a <b>Default zoom</b> in Manage’s Settings tab. Enable <b>Force</b> to apply it to all skins and prevent individual zoom changes. These settings use <code>DefaultZoom</code> and <code>ForceDefaultZoom</code> in Rainmeter.ini.</li>
+			<li><span class="badge badge-added">Added</span><b>Skin zoom:</b> You can now zoom each skin from 10% to 500% using the skin context menu, <b>Manage → Skins</b>, or the skin's <code>Zoom</code> setting in Rainmeter.ini. See <a href="https://docs-v5.rainmeter.net/manual/scale-and-zoom/">Scale and Zoom</a>.</li>
+			<li><span class="badge badge-added">Added</span><b>Default zoom:</b> You can now set a <b>Default zoom</b> under <b>Manage → Settings</b>. Enable <b>Force</b> to apply it to all skins and prevent individual zoom changes. These settings use <code>DefaultZoom</code> and <code>ForceDefaultZoom</code> in Rainmeter.ini.</li>
 			<li><span class="badge badge-added">Added</span><b>Multiple skin selection:</b> You can now select several skins by holding CTRL-ALT and clicking them. Move them together, drag their edges or corners to resize them, or change their settings through a shared context menu. Selected skins keep their spacing when you drag them between monitors with different scaling. If two skins share an edge, they stay together whether you drag either skin or move them with the arrow keys. You can drag even a very small selected skin by its center. See <a href="https://docs-v5.rainmeter.net/manual/arranging-skins/#Multiple">Arranging Skins</a>.</li>
 			<li><span class="badge badge-added">Added</span><b>Display changes:</b> The <a href="https://docs-v5.rainmeter.net/manual/skins/rainmeter-section/#OnDisplayMetricsChangeAction">OnDisplayMetricsChangeAction</a> action now runs when any display’s layout, resolution, or scaling changes.</li>
 			<li><span class="badge badge-changed">Changed</span><b>Coordinates:</b> Skin layouts and built-in position and size values now use logical coordinates to account for DPI scaling. New variables let you read physical pixel values and zoomed sizes too. See <a href="https://docs-v5.rainmeter.net/manual/variables/built-in-variables/#SkinVariables">Skin variables</a>.</li>
@@ -167,7 +217,7 @@ title: 'Rainmeter 5.0 Changes'
 			<li><span class="badge badge-added">Added</span><b>Safe Start recovery:</b> If Rainmeter crashes twice within five minutes, it now offers to start in Safe Start mode. You can also enter Safe Start by holding CTRL-SHIFT for one second during startup.</li>
 			<li><span class="badge badge-changed">Changed</span><b>Translations:</b> The Skin Packager and Skin Installer dialogs are now translatable.</li>
 			<li><span class="badge badge-changed">Changed</span><b>Debug icons:</b> The Debug log now uses updated icons.</li>
-			<li><span class="badge badge-added">Added</span><b>Theme selection:</b> Choose Auto, Light, or Dark in Manage’s Settings tab. Auto follows Windows. The <code>UITheme</code> setting in Rainmeter.ini uses <code>0</code> for Auto, <code>1</code> for Light, and <code>2</code> for Dark.</li>
+			<li><span class="badge badge-added">Added</span><b>Theme selection:</b> Go to <b>Manage → Settings</b> and choose Auto, Light, or Dark. Auto follows Windows. The <code>UITheme</code> setting in Rainmeter.ini uses <code>0</code> for Auto, <code>1</code> for Light, and <code>2</code> for Dark.</li>
 			<li><span class="badge badge-changed">Changed</span><b>Manage settings:</b> Reorganized settings into User interface, General, and Skins groups. Logging controls are now only in Debug, and <b>Reset statistics</b> has moved to Debug’s Network tab.</li>
 			<li><span class="badge badge-changed">Changed</span><b>Update settings:</b> <code>DisableAutoUpdate</code> now controls both update checks and automatic downloads. The old <code>DisableVersionCheck</code> setting is still recognized for compatibility.</li>
 			<li><span class="badge badge-added">Added</span><b>Update confirmation:</b> Automatic updates now ask you to confirm installation. Starting an update from the tray opens the installer directly, without restarting Rainmeter first. The Windows permission prompt shows the version being installed. Cancelling either prompt restarts Rainmeter. Rainmeter only offers newer versions after you dismiss an update.</li>

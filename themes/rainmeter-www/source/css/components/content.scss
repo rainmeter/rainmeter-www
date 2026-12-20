@@ -95,3 +95,56 @@ td {
 .heading-anchor:focus {
     opacity: 1;
 }
+
+.release-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 32px;
+
+    @media (max-width: 720px) {
+        grid-template-columns: 1fr;
+    }
+
+    > div {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+    }
+
+    .debug-highlight {
+        align-self: start;
+    }
+
+    h3 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 16px 18px 6px;
+        font-size: 1.125rem;
+    }
+
+    .highlight-icon {
+        flex: none;
+        width: 38px;
+        height: 38px;
+        padding: 8px;
+        border-radius: 10px;
+        fill: none;
+        stroke: white;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+
+        &.zoom { background: linear-gradient(135deg, #126292, #119cb8); }
+        &.hidden-skin { background: linear-gradient(135deg, #484785, #9560b8); }
+        &.moon { background: linear-gradient(135deg, #5552bb, #8b61d9); }
+        &.gauge { background: linear-gradient(135deg, #08716d, #0a9981); }
+        &.bug { background: linear-gradient(135deg, #1757ad, #208fd2); }
+        &.code { background: linear-gradient(135deg, #aa396d, #dc674c); }
+    }
+
+    p {
+        margin: 0 18px 20px;
+    }
+}
