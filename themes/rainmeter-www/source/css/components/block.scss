@@ -69,6 +69,65 @@
 .download-links a {
     color: var(--muted);
 }
+.legacy-downloads {
+    text-align: center;
+    margin: -20px 0 0;
+    font-size: 0.875rem;
+}
+.legacy-downloads a {
+    white-space: nowrap;
+}
+.download-dialog {
+    box-sizing: border-box;
+    width: 600px;
+    max-width: 92vw;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text);
+}
+.download-dialog:not([open]) {
+    display: none;
+}
+.download-dialog::backdrop {
+    background: #010810cc;
+    backdrop-filter: blur(6px);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .download-dialog[open],
+    .download-dialog[open]::backdrop {
+        animation: download-fade-in 150ms ease-out;
+    }
+}
+@keyframes download-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.download-dialog h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.625rem;
+    font-weight: 500;
+    margin-top: 0;
+    padding-right: 32px;
+}
+.download-dialog h2 svg {
+    flex-shrink: 0;
+    color: var(--warning-text);
+}
+.download-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+.download-dialog .dialog-close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+}
 .news h2 {
     display: flex;
     align-items: center;
