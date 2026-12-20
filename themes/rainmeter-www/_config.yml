@@ -15,18 +15,18 @@ menu:
 
 # Downloads
 downloads:
-  versionName: '4.5.28 Release'
-  date: 'October 12, 2026'
-  downloadURL: https://github.com/rainmeter/rainmeter/releases/download/v4.5.28.3936/Rainmeter-4.5.28.exe
-  mirrorURL: https://builds.rainmeter.net/Rainmeter-4.5.28.exe
-  releaseNotesURL: /changes-4.5
+  versionName: '5.0.1 Release'
+  date: 'December 20, 2026'
+  downloadURL: https://github.com/rainmeter/rainmeter/releases/download/v5.0.1.5402/Rainmeter-5.0.1.exe
+  mirrorURL: https://builds.rainmeter.net/Rainmeter-5.0.1.exe
+  releaseNotesURL: /changes-5.0
   enabled: true
 
 # News block
 news:
-  - title: 'Rainmeter 5.0 RC7'
+  - title: 'Rainmeter 5.0.1 Release'
     url: /changes-5.0
-    date: 'December 14, 2026'
+    date: 'December 20, 2026'
   - title: 'Rainmeter 4.5.28 Release'
     url: /changes-4.5
     date: 'October 12, 2026'
