@@ -20,14 +20,14 @@
             }
         } catch {}
     </script>
-    <link rel="stylesheet" href="/css/style.css?v=<%= stylesheet_version() %>">
+    <link rel="stylesheet" href="<%= versioned_asset('css/style.css') %>">
     <link rel="shortcut icon" href="/favicon.ico?v=2">
 </head>
 
 <body>
     <a class="skip-link" href="#content">Skip to content</a>
     <%- body %>
-    <script src="/js/main.js?v=6" defer></script>
+    <script src="<%= versioned_asset('js/main.js') %>" defer></script>
 </body>
 
 </html>
