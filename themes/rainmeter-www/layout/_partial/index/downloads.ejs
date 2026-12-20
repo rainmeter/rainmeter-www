@@ -8,7 +8,7 @@
     </h2>
     <div class="download-main">
         <p class="muted">
-            <%= theme.downloads.date %> · <a href="<%= theme.downloads.releaseNotesURL %>">Release Notes</a>
+            <%= theme.downloads.date %><% if (!compact) { %> · <a href="<%= theme.downloads.releaseNotesURL %>">Release Notes</a><% } %>
         </p>
         <% if (theme.downloads.enabled) { %>
             <a class="btn btn-primary" id="latest-download" href="<%= theme.downloads.downloadURL %>">Download</a>
@@ -16,13 +16,17 @@
             <span class="btn" aria-disabled="true">Download unavailable</span>
         <% } %>
     </div>
-    <div class="download-links">
-        <a href="https://docs.rainmeter.net/history">Version History</a>
-        <a href="https://builds.rainmeter.net/">Old Downloads</a>
-    </div>
+    <% if (!compact) { %>
+        <div class="download-links">
+            <a href="https://docs.rainmeter.net/history">Version History</a>
+            <a href="https://builds.rainmeter.net/">Old Downloads</a>
+        </div>
+    <% } %>
 </section>
 <% if (theme.downloads.enabled) { %>
-    <p class="legacy-downloads muted">Using Windows 7 or 8? <a href="/legacy/">Get Rainmeter 4.5</a></p>
+    <% if (!compact) { %>
+        <p class="legacy-downloads muted">Using Windows 7 or 8? <a href="/legacy/">Get Rainmeter 4.5</a></p>
+    <% } %>
     <dialog class="download-dialog" id="download-dialog" aria-labelledby="download-dialog-title" aria-describedby="download-dialog-description">
         <h2 id="download-dialog-title">
             <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"

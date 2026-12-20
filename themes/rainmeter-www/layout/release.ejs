@@ -1,0 +1,21 @@
+<div id="hero" class="hero--flat">
+  <%- partial('_partial/navigation') %>
+</div>
+<main id="content" class="content release-page">
+    <div class="container">
+        <header class="intro" id="<%= page.releaseAnchor %>">
+            <div class="intro-copy">
+                <h1>Introducing <%= page.releaseTitle %></h1>
+                <p><%= page.releaseIntro %></p>
+                <p>To report issues, use the <a href="https://forum.rainmeter.net/viewforum.php?f=143">Rainmeter Forum</a>.</p>
+            </div>
+            <div class="intro-sidebar">
+                <%- partial('_partial/index/downloads', { compact: true }) %>
+            </div>
+        </header>
+        <div class="post">
+            <%- page.content %>
+        </div>
+    </div>
+</main>
+<%- partial('_partial/footer') %>

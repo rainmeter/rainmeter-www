@@ -6,6 +6,15 @@
     max-width: 900px;
     margin: auto;
 }
+.content.release-page {
+    padding-top: 0;
+}
+.release-page .intro {
+    padding-bottom: 0;
+}
+.release-page .post {
+    max-width: none;
+}
 .post h2,
 .post h3 {
     margin-top: 2rem;
