@@ -9,7 +9,7 @@ title: 'Rainmeter 5.0 Changes'
 	<div class="description">
 		<h1 class="text-center" id="Rainmeter5">Rainmeter 5.0 <a class="heading-anchor" href="#Rainmeter5" aria-label="Link to Rainmeter 5.0">#</a></h1>
 		<hr>
-		<p>Rainmeter 5.0 is our biggest release in years, packed with new features and optimizations. From crisp skins on high-DPI displays and a refreshed dark mode interface to faster performance and more powerful tools for skin authors, there's something for everyone.</p>
+		<p>Six months in the making, Rainmeter 5.0 is our biggest release in years, packed with new features and optimizations. A big thank you to everyone who tested the release candidates, reported bugs, contributed translations, and helped make this release possible.</p>
 		<div class="text-center my-4">
 			<a class="btn btn-primary btn-lg d-inline-flex align-items-center" href="https://github.com/rainmeter/rainmeter/releases/download/v5.0.1.5402/Rainmeter-5.0.1.exe" role="button">
 				<svg class="mr-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -93,143 +93,47 @@ title: 'Rainmeter 5.0 Changes'
 		<p>Find more details and examples in the <a href="https://docs.rainmeter.net/manual/">manual</a> and the <a href="https://forum.rainmeter.net/viewtopic.php?t=45991">Rainmeter 5.0 announcements</a>.</p>
 		<p>To report issues, please visit the <a href="https://forum.rainmeter.net/viewforum.php?f=143">Rainmeter Forum</a>.</p>
 
-		<h3 id="Compatibility">Compatibility and installation <a class="heading-anchor" href="#Compatibility" aria-label="Link to Compatibility and installation">#</a></h3>
-		<ul>
-			<li><span class="badge badge-changed">Changed</span><b>System requirements:</b> Rainmeter now requires 64-bit Windows 10 (version 1903 or later) or Windows 11. 32-bit Windows and older Windows versions are no longer supported.</li>
-			<li><span class="badge badge-fixed">Fixed</span><b>Installer:</b> The installer now works better with Windows Smart App Control.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Starting with Windows:</b> When you enable startup during a standard installation, Rainmeter now uses a Windows startup entry for your account. Upgrading removes the old shortcut from the Startup folder.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Skin packages:</b> Standard installations now check the <code>.rmskin</code> file association at startup and try to repair it if needed. File Explorer lists these files as <b>Rainmeter Skin Package</b>.</li>
-			<li><span class="badge badge-fixed">Fixed</span><b>Automatic updates:</b> Rainmeter now updates a standard installation in its existing folder, even if you installed it outside Program Files.</li>
-		</ul>
-
 		<h3 id="Scaling">Scaling, zoom, and arranging skins <a class="heading-anchor" href="#Scaling" aria-label="Link to Scaling, zoom, and arranging skins">#</a></h3>
 		<ul>
 			<li><span class="badge badge-added">Added</span><b>High-DPI scaling:</b> Skins now follow each monitor’s DPI scaling. They redraw at the right size when you move them between monitors or change your display settings. See <a href="https://docs.rainmeter.net/manual/scale-and-zoom/">Scale and Zoom</a>.</li>
 			<li><span class="badge badge-added">Added</span><b>Skin zoom:</b> You can now zoom each skin from 10% to 500% using the skin context menu, <b>Manage → Skins</b>, or the skin's <code>Zoom</code> setting in Rainmeter.ini. See <a href="https://docs.rainmeter.net/manual/scale-and-zoom/">Scale and Zoom</a>.</li>
 			<li><span class="badge badge-added">Added</span><b>Default zoom:</b> You can now set a <b>Default zoom</b> under <b>Manage → Settings</b>. Enable <b>Force</b> to apply it to all skins and prevent individual zoom changes. These settings use <code>DefaultZoom</code> and <code>ForceDefaultZoom</code> in Rainmeter.ini.</li>
-			<li><span class="badge badge-added">Added</span><b>Multiple skin selection:</b> You can now select several skins by holding CTRL-ALT and clicking them. Move them together, drag their edges or corners to resize them, or change their settings through a shared context menu. Selected skins keep their spacing when you drag them between monitors with different scaling. If two skins share an edge, they stay together whether you drag either skin or move them with the arrow keys. You can drag even a very small selected skin by its center. See <a href="https://docs.rainmeter.net/manual/arranging-skins/#Multiple">Arranging Skins</a>.</li>
 			<li><span class="badge badge-added">Added</span><b>Display changes:</b> The <a href="https://docs.rainmeter.net/manual/skins/rainmeter-section/#OnDisplayMetricsChangeAction">OnDisplayMetricsChangeAction</a> action now runs when any display’s layout, resolution, or scaling changes.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Coordinates:</b> Skin layouts and built-in position and size values now use logical coordinates to account for DPI scaling. New variables let you read physical pixel values and zoomed sizes too. See <a href="https://docs.rainmeter.net/manual/variables/built-in-variables/#SkinVariables">Skin variables</a>.</li>
+			<li><span class="badge badge-added">Added</span><b>Multiple skin selection:</b> You can now select several skins by holding CTRL-ALT and clicking them. Move them together, drag their edges or corners to resize them, or change their settings through a shared context menu. See <a href="https://docs.rainmeter.net/manual/arranging-skins/#Multiple">Arranging Skins</a>.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Coordinates:</b> Skin layouts and built-in position and size values now use logical coordinates to account for DPI scaling. New variables let you read physical pixel values and zoomed sizes too. See <a href="https://docs.rainmeter.net/manual/variables/built-in-variables/#MonitorVariables">Monitor variables</a>.</li>
 			<li><span class="badge badge-fixed">Fixed</span><b>Manage coordinates:</b> Snapping and screen limits no longer overwrite the X or Y position as you type in Manage. When you leave the field, it shows the skin’s actual position.</li>
 			<li><span class="badge badge-fixed">Fixed</span><b>Snapping:</b> Skins now snap to screen edges and other skins at a consistent distance across display scales. A skin moved with <code>!Move</code> keeps its adjusted position after snapping or reaching a screen edge.</li>
 		</ul>
 
-		<h3 id="Variables">Variables, formulas, and skin options <a class="heading-anchor" href="#Variables" aria-label="Link to Variables, formulas, and skin options">#</a></h3>
-		<ul>
-			<li><span class="badge badge-added">Added</span><b>Skin variables:</b> New <code>[$Skin...]</code> variables let you read a skin’s position and size, including physical pixel values and zoomed sizes. They also provide its DPI factor, zoom factor, z-position, and visibility. See <a href="https://docs.rainmeter.net/manual/variables/built-in-variables/#SkinVariables">Skin variables</a>.</li>
-			<li><span class="badge badge-added">Added</span><b>Display variables:</b> New <code>[$Display...]</code> and <code>[$DisplayDevice...]</code> variables let you read monitor and device details. These include positions, sizes, work areas, physical coordinates, virtual screen bounds, DPI factors, names, numbers, and counts. Use a number to choose a specific display or device. Without a number, Rainmeter uses the display containing most of the skin. In Rainmeter.ini, it uses the primary display. See <a href="https://docs.rainmeter.net/manual/variables/built-in-variables/#MonitorVariables">Monitor variables</a>.</li>
-			<li><span class="badge badge-added">Added</span><b>Environment variables:</b> You can now use Windows environment variables with <code>[%VariableName]</code>.</li>
-			<li><span class="badge badge-added">Added</span><b>Option inheritance:</b> Meters and measures can now use <code>@Inherit</code> to reuse options from other sections. It works like <code>MeterStyle</code>, with support for measures too. See <a href="https://docs.rainmeter.net/manual/skins/inherit/">Option inheritance</a>.</li>
-			<li><span class="badge badge-added">Added</span><b>Formulas:</b> Measure names and <code>$Skin...</code> and <code>$Display...</code> variables can now be used without brackets in formulas throughout skins.</li>
-			<li><span class="badge badge-added">Added</span><b>Invisible updates:</b> The <a href="https://docs.rainmeter.net/manual/skins/rainmeter-section/#InvisibleUpdates">Update</a> option now lets you set a separate update interval for hidden skins, such as <code>Update=1000 | Invisible 10000</code>. <code>Invisible 0</code> pauses regular updates while the skin is hidden. Refreshing the skin or using <code>!Update</code> still updates it. Ping and WebParser now count skipped updates toward <code>UpdateRate</code> to avoid delaying the next check when the skin becomes visible. See <a href="https://docs.rainmeter.net/manual/skins/rainmeter-section/#InvisibleUpdates">Invisible updates</a>.</li>
-			<li><span class="badge badge-added">Added</span><b>Visibility actions:</b> Use <a href="https://docs.rainmeter.net/manual/skins/rainmeter-section/#OnVisibilityChangeAction">OnVisibilityChangeAction</a> in the <code>[Rainmeter]</code> section to run an action when a skin becomes visible, fully covered, or hidden. <code>[$SkinVisible]</code> returns <code>1</code> when the skin is visible and <code>0</code> when it is fully covered or hidden.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Text file encoding:</b> Rainmeter now fully supports UTF-8 skin and configuration files.</li>
-			<li><span class="badge badge-added">Added</span><b>Syntax version:</b> Skin authors can now opt into <code>SyntaxVersion=2</code> in the Rainmeter section. This enables accurate text rendering and leaves <code>%VariableName%</code> text unchanged; use <code>[%VariableName]</code> for environment variables. It also disables the deprecated Image meter <code>Path</code> option, WebParser <code>ForceReload</code> option, and Lua <code>GetStringValue()</code> and automatic <code>PROPERTIES</code> table. Version 1 remains the default. Unsupported syntax versions are rejected.</li>
-			<li><span class="badge badge-added">Added</span><b>Required version:</b> <code>AppVersion</code> now accepts version strings such as <code>5.0.0</code> or <code>5.0.0.5291</code>, so skins can require a specific revision. Existing packed integer values still work.</li>
-		</ul>
-
-		<h3 id="Meters">Meters and images <a class="heading-anchor" href="#Meters" aria-label="Link to Meters and images">#</a></h3>
-		<ul>
-			<li><span class="badge badge-added">Added</span><b>TextEdit meter:</b> <a href="https://docs.rainmeter.net/manual/meters/textedit/">Meter=TextEdit</a> now lets you add editable text fields to a skin. It supports single-line and multiline input, selection, copy and paste, undo, scrolling, placeholders, password masking, input filtering, and read-only mode. Actions can read the text with <code>[$Input]</code> and captured regular expression matches with <code>[$Input:MatchN]</code>. For a working example, see the Google search box in the bundled illustro suite.</li>
-			<li><span class="badge badge-added">Added</span><b>TextEdit bangs:</b> You can now control input fields with <code>!TextEdit:Focus</code>, <code>:Dismiss</code>, <code>:Submit</code>, <code>:Select</code>, <code>:SelectAll</code>, <code>:SetText</code>, <code>:Clear</code>, <code>:Reset</code>, <code>:ScrollByLine</code>, and <code>:ResetScroll</code>.</li>
-			<li><span class="badge badge-added">Added</span><b>SVG meter:</b> <a href="https://docs.rainmeter.net/manual/meters/svg/">Meter=SVG</a> now displays SVG files or inline SVG code. Use <code>Attribute</code>, <code>Attribute2</code>, and so on to change element attributes. You can target an element by ID, the root <code>svg</code> element, or every element with <code>*</code>.</li>
-			<li><span class="badge badge-added">Added</span><b>String meter:</b> You can now align text to both edges with <code>StringAlign=Justify</code>.</li>
-			<li><span class="badge badge-added">Added</span><b>Line meter:</b> <a href="https://docs.rainmeter.net/manual/meters/line/#LineJoin">LineJoin</a> now lets you choose how line segments join.</li>
-			<li><span class="badge badge-fixed">Fixed</span><b>TransformationMatrix:</b> Removing this option or leaving it empty now clears the meter’s previous transformation.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Graphics recovery:</b> Skins can now recover and resume drawing after losing access to the graphics device.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Shape errors:</b> Errors and warnings now show which Shape option caused the problem.</li>
-		</ul>
-
-		<h3 id="Measures">Measures <a class="heading-anchor" href="#Measures" aria-label="Link to Measures">#</a></h3>
-		<ul>
-			<li><span class="badge badge-changed">Changed</span><b>Built-in measures:</b> ActionTimer, AdvancedCPU, AudioLevel, CoreTemp, FileView, FolderInfo, InputText, iTunes, PerfMon, Ping, Power, Quote, ResMon, RunCommand, SpeedFan, UsageMonitor, WindowMessage, and Audio (formerly Win7Audio) are now built-in measures. You can still use the existing <code>Measure=Plugin</code> syntax.</li>
-			<li><span class="badge badge-added">Added</span><b>DragDrop measure:</b> The Drag&amp;Drop plugin is now built in as <code>Measure=DragDrop</code>. The existing plugin syntax still works. The <code>FancyRenderer</code> option has been removed.</li>
-			<li><span class="badge badge-added">Added</span><b>Mouse measure:</b> <a href="https://docs.rainmeter.net/manual/measures/mouse/">Measure=Mouse</a> is now built in, with support for mouse coordinates and actions.</li>
-			<li><span class="badge badge-added">Added</span><b>Mouse click capture:</b> You can now use <code>!Mouse:StartCapture</code> to capture the next click on any monitor. It runs the matching button-up action with the click position in <code>$MouseX$</code> and <code>$MouseY$</code>. Press Escape or use <code>!Mouse:StopCapture</code> to cancel. Set the overlay color with <code>CaptureOverlayColor</code> and its system cursor with <code>CaptureOverlayCursorName</code>.</li>
-			<li><span class="badge badge-added">Added</span><b>WebParser JSON:</b> <a href="https://docs.rainmeter.net/manual/measures/webparser/jsonpointer/">JsonPointer</a> now lets you read values from JSON responses without a regular expression. Child measures can select values within their parent’s selected JSON node. Use <code>JsonPointer=1</code> to enable JSON parsing without selecting a value.</li>
-			<li><span class="badge badge-added">Added</span><b>WebParser commands:</b> <code>!WebParser:Refetch</code> and <code>!WebParser:ClearResults</code> now let you fetch fresh data or clear the parsed results.</li>
-			<li><span class="badge badge-changed">Changed</span><b>WebParser encoding:</b> WebParser now detects the text encoding of local <code>file://</code> URLs, including UTF-8 and UTF-16, when using the default <code>CodePage=0</code>.</li>
-			<li><span class="badge badge-fixed">Fixed</span><b>WebParser downloads:</b> Downloads now work when the path in an HTTP or HTTPS URL contains characters such as accented letters or Japanese text.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Quote encoding:</b> The Quote measure now detects text file encoding automatically, including UTF-8 and UTF-16.</li>
-			<li><span class="badge badge-added">Added</span><b>Locale-formatted numbers:</b> String, Registry, and WebParser measures can now use <code>NumberConversionFormat=Locale</code> to read numbers in your Windows regional format. For example, <code>1.234,56</code> can be read as <code>1234.56</code>.</li>
-			<li><span class="badge badge-added">Added</span><b>Time measure:</b> <a href="https://docs.rainmeter.net/manual/measures/time/#TimeStampFormat">TimeStampFormat</a> now supports ordinal dates, week-number dates, ISO week dates, and the <code>%F</code>, <code>%g</code>, <code>%G</code>, <code>%u</code>, <code>%V</code>, <code>%z</code>, and <code>%Z</code> codes. Time-zone offsets now convert timestamps to UTC. <code>%c</code>, <code>%x</code>, and <code>%X</code> use the selected Windows regional format. Supported modifiers are now handled, and invalid or conflicting input produces an error.</li>
-			<li><span class="badge badge-added">Added</span><b>FileView filtering:</b> <a href="https://docs.rainmeter.net/manual/measures/fileview/#ExcludeExtensions">ExcludeExtensions</a> now lets you hide files with the listed extensions. If you also set <code>Extensions</code>, that setting takes priority.</li>
-			<li><span class="badge badge-added">Added</span><b>FileView commands:</b> <code>IndexUp</code> and <code>IndexDown</code> now accept a step count so you can move several entries at once.</li>
-			<li><span class="badge badge-changed">Changed</span><b>FileView icons:</b> With <code>Type=Icon</code>, FileView now supplies a Windows icon directly to an Image meter without writing a file. If you need a file path, set <a href="https://docs.rainmeter.net/manual/measures/fileview/#IconPath">IconPath</a> to save an <code>.ico</code> file and return its full path.</li>
-			<li><span class="badge badge-fixed">Fixed</span><b>InputText:</b> Right-clicking to copy or paste no longer closes the input box. You can also scroll through text that extends beyond the visible area.</li>
-			<li><span class="badge badge-added">Added</span><b>UsageMonitor:</b> You can now use <code>Index=Count</code> to count instances, <code>Index=Sum</code> for totals, and <code>Index=Average</code> for averages. Process V2 instances can now be grouped by process name. The first collected value is now returned before <code>UpdateDivider</code> takes effect.</li>
-			<li><span class="badge badge-fixed">Fixed</span><b>Audio:</b> Volume commands now work when the output device is already unmuted.</li>
-			<li><span class="badge badge-added">Added</span><b>AudioLevel:</b> <code>OnAudioStartAction</code> and <code>OnAudioEndAction</code> now run when audio playback starts or ends. Skins can use these actions to change how often they update during playback. Disabling the measure stops audio monitoring and these actions.</li>
-			<li><span class="badge badge-fixed">Fixed</span><b>AudioLevel:</b> AudioLevel now reinitializes when the default audio device changes. USB speakers no longer prevent automatic sleep.</li>
-			<li><span class="badge badge-added">Added</span><b>NowPlaying covers:</b> NowPlaying now supports local <code>.webp</code> and <code>.avif</code> covers, plus covers embedded in Ogg Vorbis files.</li>
-			<li><span class="badge badge-added">Added</span><b>NowPlaying commands:</b> New <code>!NowPlaying:</code> bangs let you control playback and the player, including position, rating, volume, shuffle, and repeat.</li>
-			<li><span class="badge badge-fixed">Fixed</span><b>NowPlaying:</b> NowPlaying no longer keeps Windows Media Player running in the background after you close it.</li>
-			<li><span class="badge badge-fixed">Fixed</span><b>RecycleManager:</b> Rainmeter no longer freezes while emptying a large recycle bin.</li>
-			<li><span class="badge badge-changed">Changed</span><b>RunCommand:</b> Stopping a command now also stops any processes it started, including their child processes.</li>
-			<li><span class="badge badge-changed">Changed</span><b>WiFiStatus:</b> Where Windows supports it, WiFiStatus now checks connection quality and speed without repeatedly requesting location access. This also keeps the Windows capability access log from growing too large.</li>
-			<li id="WindowsMediaPlayers"><span class="badge badge-added">Added</span><b>Windows media players:</b> NowPlaying can now use <code>PlayerName=Windows</code> to read track details and control the current Windows media session. This works with apps that publish Windows media controls, including Spotify and supported browser players. Available track details and controls depend on the app. File, year, rating, volume, and commands to open or close the player are not supported.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Spotify:</b> <code>PlayerName=Spotify</code> now uses the same Windows media session as <code>PlayerName=Windows</code>. That session may belong to another app. <code>OpenPlayer</code>, <code>ClosePlayer</code>, and <code>TogglePlayer</code> no longer launch or close Spotify.</li>
-		</ul>
-
-		<h3 id="Bangs">Bangs and command line arguments <a class="heading-anchor" href="#Bangs" aria-label="Link to Bangs and command line arguments">#</a></h3>
-		<ul>
-			<li><span class="badge badge-added">Added</span><b>Zoom bangs:</b> <a href="https://docs.rainmeter.net/manual/bangs/#SetZoomFactor">!SetZoomFactor</a> now lets you change a skin’s zoom. Use <code>1.25</code> for 125%, or <code>Default</code> to restore the default zoom.</li>
-			<li><span class="badge badge-added">Added</span><b>Update interval:</b> <a href="https://docs.rainmeter.net/manual/bangs/#SetUpdate">!SetUpdate</a> now lets you change how often a visible skin updates. It leaves the hidden skin update interval unchanged.</li>
-			<li><span class="badge badge-added">Added</span><b>Visibility override:</b> You can now use <code>!ForceEnableVisibleMode</code> to keep a skin updating and drawing even when it is hidden from view.</li>
-			<li><span class="badge badge-added">Added</span><b>Measure groups:</b> <a href="https://docs.rainmeter.net/manual/bangs/#CommandMeasureGroup">!CommandMeasureGroup</a> now lets you send a command to all measures in a group.</li>
-			<li><span class="badge badge-added">Added</span><b>Debug dialog:</b> <a href="https://docs.rainmeter.net/manual/bangs/#Debug">!Debug</a> now opens the Debug dialog. You can choose Log, Display, Network, Plugins, or Skin with an optional parameter. For Skin, you can also specify a config name.</li>
-			<li><span class="badge badge-added">Added</span><b>Restart:</b> You can now restart Rainmeter with <code>!Restart</code> or <code>Rainmeter.exe /Restart</code>. The latter replaces RestartRainmeter.exe, but existing skin actions that use RestartRainmeter.exe still work. See <a href="https://docs.rainmeter.net/manual/bangs/#Restart">!Restart</a>.</li>
-			<li><span class="badge badge-added">Added</span><b>Launch before executing bangs:</b> You can now use <code>Rainmeter.exe [!Launch][!Bang][!Bang2]</code> to start Rainmeter if needed, then run the bangs. See <a href="https://docs.rainmeter.net/manual/bangs/#Launch">!Launch</a>.</li>
-			<li><span class="badge badge-added">Added</span><b>Skin bang namespace:</b> <code>!Skin:Load</code>, <code>!Skin:Unload</code>, <code>!Skin:Toggle</code>, and <code>!Skin:Edit</code> are now aliases for the existing config commands. Use <code>[!Skin:Unload *]</code> to unload all skins. With the <code>!Skin:</code> prefix, bangs that accept a skin target can now put that target first.</li>
-			<li><span class="badge badge-added">Added</span><b>Meter and measure bangs:</b> New <code>!TextEdit:</code>, <code>!WebParser:</code>, <code>!NowPlaying:</code>, and <code>!Mouse:</code> commands let you control these meters and measures. Section commands can now target a group with <code>Group=GroupName</code>. You can also leave out the section selector when running a command from a matching section’s action.</li>
-			<li><span class="badge badge-changed">Changed</span><b>SetOption:</b> You can now leave out the section argument of <code>!SetOption</code> to change an option in the current section.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Activating skins:</b> Activating a loaded skin now brings it in front of other windows at the same z-position. Activating an active config or deactivating an inactive one no longer produces unnecessary warnings.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Bang prefixes:</b> Starting with RC4, <code>Skin:</code> and <code>Group=</code> are case-insensitive. For example, <code>[!skin:hide "group=Widgets"]</code> works just like <code>[!Skin:Hide "Group=Widgets"]</code>.</li>
-			<li><span class="badge badge-added">Added</span><b>Group selectors:</b> Skin and meter selectors can now match several groups. Use <code>Group=a|b</code> to match either group, or <code>Group=a&amp;b</code> to require both. A selector cannot mix <code>|</code> and <code>&amp;</code>.</li>
-			<li><span class="badge badge-added">Added</span><b>Media keys:</b> <code>!SendKey</code> now lets you send <code>MediaNextTrack</code>, <code>MediaPrevTrack</code>, <code>MediaStop</code>, <code>MediaPlayPause</code>, <code>VolumeMute</code>, <code>VolumeDown</code>, and <code>VolumeUp</code>. It replaces the now deprecated MediaKey measure.</li>
-			<li><span class="badge badge-added">Added</span><b>Audio measure bangs:</b> New <code>!Audio:SetVolume</code>, <code>!Audio:SetOutputIndex</code>, <code>!Audio:Mute</code>, <code>!Audio:Unmute</code>, and <code>!Audio:ToggleMute</code> bangs let you control volume, output devices, and mute state.</li>
-			<li><span class="badge badge-added">Added</span><b>ActionTimer measure bangs:</b> You can now start and stop action lists with <code>!ActionTimer:Execute</code> and <code>!ActionTimer:Stop</code>.</li>
-			<li><span class="badge badge-added">Added</span><b>Loop measure bang:</b> <code>!Loop:Reset</code> now lets you reset a Loop measure.</li>
-			<li><span class="badge badge-added">Added</span><b>RecycleManage measure bangs:</b> You can now empty the recycle bin with <code>!RecycleManager:EmptyBin</code> or <code>!RecycleManager:EmptyBinSilent</code>, and open it with <code>!RecycleManager:OpenBin</code>.</li>
-			<li><span class="badge badge-added">Added</span><b>RunCommand measure bangs:</b> You can now run, close, or terminate a command with <code>!RunCommand:Run</code>, <code>!RunCommand:Close</code>, and <code>!RunCommand:Kill</code>.</li>
-			<li><span class="badge badge-added">Added</span><b>WindowMessage measure bang:</b> <code>!WindowMessage:Send</code> now lets you send a message through a WindowMessage measure.</li>
-			<li><span class="badge badge-fixed">Fixed</span><b>Writing multiline values:</b> <code>!WriteKeyValue</code> now preserves line breaks by saving them as <code>#CRLF#</code>.</li>
-		</ul>
-
-		<h3 id="Lua">Lua scripting and plugin support <a class="heading-anchor" href="#Lua" aria-label="Link to Lua scripting and plugin support">#</a></h3>
-		<ul>
-			<li><span class="badge badge-changed">Changed</span><b>Lua scripting:</b> Lua scripts now use LuaJIT for faster performance.</li>
-			<li><span class="badge badge-added">Added</span><b>Setting options and variables:</b> <a href="https://docs.rainmeter.net/manual/lua-scripting/#SetOption">SKIN:SetOption</a>, <a href="https://docs.rainmeter.net/manual/lua-scripting/#SetOptionGroup">SKIN:SetOptionGroup</a>, and <a href="https://docs.rainmeter.net/manual/lua-scripting/#SetVariable">SKIN:SetVariable</a> now let you set options or variables directly. Pass a table to set several name/value pairs at once. Meter and measure objects now support <code>SetOption</code> too.</li>
-			<li><span class="badge badge-added">Added</span><b>Unicode strings:</b> <a href="https://docs.rainmeter.net/manual/lua-scripting/#Unicode">Unicode scripts</a> now have <code>uc</code> string functions for matching, replacing text, measuring length, slicing, changing case, reversing, and converting codepoints. Scripts saved with a UTF-8 BOM are now recognized as Unicode scripts, alongside UTF-16 scripts.</li>
-			<li><span class="badge badge-added">Added</span><b>Text files:</b> <code>SKIN:ReadTextFile</code> and <code>SKIN:WriteTextFile</code> now let you read and write text files with Unicode conversion. <code>WriteTextFile</code> uses UTF-8 by default.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Skin position:</b> <code>SKIN:GetX()</code> and <code>SKIN:GetY()</code> now return logical coordinates.</li>
-			<li><span class="badge badge-fixed">Fixed</span><b>Meter dimensions:</b> Changes made with Lua meter <code>SetW()</code> and <code>SetH()</code> now persist, just like <code>SetX</code> and <code>SetY</code>. Text is remeasured when needed.</li>
-			<li><span class="badge badge-fixed">Fixed</span><b>Script errors:</b> Failed Lua callbacks no longer cause memory corruption or crashes. Errors from callbacks and <code>!CommandMeasure</code> are now clearer. Custom function calls and <code>dofile</code> are also handled correctly.</li>
-			<li><span class="badge badge-added">Added</span><b>Plugin API:</b> Plugins can now read a skin’s effective scale, DPI scale, zoom scale, transparency, click-through state, and draggable state. <code>HandleSkinSettingChange</code> now notifies plugins when these settings change. Plugin position, size, and font-size options now support scaling too.</li>
-		</ul>
-
 		<h3 id="Interface">User interface and recovery <a class="heading-anchor" href="#Interface" aria-label="Link to User interface and recovery">#</a></h3>
+		<h4 id="Debug">Debug and logging <a class="heading-anchor" href="#Debug" aria-label="Link to Debug and logging">#</a></h4>
 		<ul>
-			<li><span class="badge badge-changed">Changed</span><b>About and Debug:</b> Version information now has its own About dialog. The new <a href="https://docs.rainmeter.net/manual/user-interface/debug/">Debug dialog</a> has Log, Skins, Plugins, Display, and Network tabs. Manage and Debug now remember their window sizes.</li>
 			<li><span class="badge badge-added">Added</span><b>Debug Skins tab:</b> You can now use watches to evaluate expressions and run actions. You can also filter measures and variables, or jump to a meter or measure in the skin file. Add a value to watches by double-clicking it or using its context menu.</li>
 			<li><span class="badge badge-added">Added</span><b>Refresh on file change:</b> The Debug Skins tab can now automatically refresh the selected skin when its INI file, included files, or Lua scripts change. Press CTRL-R or F5 to refresh the selected skin manually. Automatic refresh turns off if files change too often in a short time.</li>
 			<li><span class="badge badge-added">Added</span><b>Debug Display and Network tabs:</b> The new Display tab shows monitor positions, sizes, and scaling. The new Network tab lists network interfaces, with an option to include virtual ones. You can copy Log, Display, and Network entries individually or all at once.</li>
+			<li><span class="badge badge-changed">Changed</span><b>About and Debug:</b> Version information now has its own About dialog. The new <a href="https://docs.rainmeter.net/manual/user-interface/debug/">Debug dialog</a> has Log, Skins, Plugins, Display, and Network tabs. Manage and Debug now remember their window sizes.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Debug Plugins tab:</b> Built-in measures no longer appear in the plugin list.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Debug icons:</b> The Debug log now uses updated icons.</li>
 			<li><span class="badge badge-changed">Changed</span><b>Logging:</b> The in-memory log now keeps 50 entries instead of 20. Logging controls and log-file commands are now in the Debug dialog.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Tray icon:</b> Clicking the tray icon now opens Manage. CTRL-click opens Debug.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Update checks:</b> Rainmeter now checks for updates five minutes after startup, then once a day.</li>
+		</ul>
+
+		<h4 id="Settings">Settings, dialogs, and menus <a class="heading-anchor" href="#Settings" aria-label="Link to Settings, dialogs, and menus">#</a></h4>
+		<ul>
+			<li><span class="badge badge-added">Added</span><b>Theme selection:</b> Go to <b>Manage → Settings</b> and choose Auto, Light, or Dark. Auto follows Windows. The <code>UITheme</code> setting in Rainmeter.ini uses <code>0</code> for Auto, <code>1</code> for Light, and <code>2</code> for Dark.</li>
 			<li><span class="badge badge-added">Added</span><b>Context menu shortcuts:</b> Holding Shift now changes <b>Exit</b> to <b>Restart</b> in the Rainmeter context menu, and <b>Refresh skin</b> to <b>Focus skin</b> in a skin context menu. <b>Focus skin</b> brings the skin to the front within its current z-position. Skin menus now also include <b>Debug skin</b>.</li>
-			<li><span class="badge badge-removed">Removed</span><b>Context menus:</b> The Game Mode and Logging submenus have been removed from the Rainmeter context menu. You can still find Game Mode in Manage and logging controls in Debug.</li>
 			<li><span class="badge badge-added">Added</span><b>Skin discovery:</b> Changes to the Skins folder are now detected automatically. Rainmeter refreshes the skin list when you open a context menu or switch to Manage. It also checks for new skins when you activate a config.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Manage settings:</b> Reorganized settings into User interface, General, and Skins groups. Logging controls are now only in Debug, and <b>Reset statistics</b> has moved to Debug’s Network tab.</li>
 			<li><span class="badge badge-changed">Changed</span><b>Dialogs:</b> Dialogs now look sharp on high-DPI displays and are positioned correctly across monitors. File and folder browsing now uses modern Windows dialogs. The application, installer, and skin tree also have updated icons.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Translations:</b> The Skin Packager and Skin Installer dialogs are now translatable.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Tray icon:</b> Clicking the tray icon now opens Manage. CTRL-click opens Debug.</li>
+			<li><span class="badge badge-removed">Removed</span><b>Context menus:</b> The Game Mode and Logging submenus have been removed from the Rainmeter context menu. You can still find Game Mode in Manage and logging controls in Debug.</li>
+		</ul>
+
+		<h4 id="Recovery">Recovery <a class="heading-anchor" href="#Recovery" aria-label="Link to Recovery">#</a></h4>
+		<ul>
 			<li><span class="badge badge-added">Added</span><b>Crash dumps:</b> Crash dumps are now saved in <code>Crashes\</code> under the Rainmeter settings folder. You can include these files when reporting a crash. Dumps older than one week are removed automatically.</li>
 			<li><span class="badge badge-added">Added</span><b>Safe Start recovery:</b> If Rainmeter crashes twice within five minutes, it now offers to start in Safe Start mode. You can also enter Safe Start by holding CTRL-SHIFT for one second during startup.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Translations:</b> The Skin Packager and Skin Installer dialogs are now translatable.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Debug icons:</b> The Debug log now uses updated icons.</li>
-			<li><span class="badge badge-added">Added</span><b>Theme selection:</b> Go to <b>Manage → Settings</b> and choose Auto, Light, or Dark. Auto follows Windows. The <code>UITheme</code> setting in Rainmeter.ini uses <code>0</code> for Auto, <code>1</code> for Light, and <code>2</code> for Dark.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Manage settings:</b> Reorganized settings into User interface, General, and Skins groups. Logging controls are now only in Debug, and <b>Reset statistics</b> has moved to Debug’s Network tab.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Update settings:</b> <code>DisableAutoUpdate</code> now controls both update checks and automatic downloads. The old <code>DisableVersionCheck</code> setting is still recognized for compatibility.</li>
-			<li><span class="badge badge-added">Added</span><b>Update confirmation:</b> Automatic updates now ask you to confirm installation. Starting an update from the tray opens the installer directly, without restarting Rainmeter first. The Windows permission prompt shows the version being installed. Cancelling either prompt restarts Rainmeter. Rainmeter only offers newer versions after you dismiss an update.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Debug Plugins tab:</b> Built-in measures no longer appear in the plugin list.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Graphics recovery:</b> Skins can now resume drawing after temporarily losing access to the graphics device, such as when you update your graphics drivers.</li>
 		</ul>
 
 		<h3 id="Packager">Skin Packager <a class="heading-anchor" href="#Packager" aria-label="Link to Skin Packager">#</a></h3>
@@ -238,6 +142,126 @@ title: 'Rainmeter 5.0 Changes'
 			<li><span class="badge badge-added">Added</span><b>Plugin selection:</b> Selecting a plugin DLL now also looks for the matching DLL for the other architecture. It checks corresponding folders, such as <code>32bit</code> and <code>64bit</code>.</li>
 			<li><span class="badge badge-added">Added</span><b>Back button:</b> You can now return to the previous packaging step without starting over.</li>
 			<li><span class="badge badge-changed">Changed</span><b>Package options:</b> The minimum Windows version option has been removed from Skin Packager. Skin Installer still checks the minimum Windows version specified by older packages. Component dialogs are now wider and show plugin paths more clearly. File browsers now open at the current selection.</li>
+		</ul>
+
+		<h3 id="Variables">Variables, formulas, and skin options <a class="heading-anchor" href="#Variables" aria-label="Link to Variables, formulas, and skin options">#</a></h3>
+		<ul>
+			<li><span class="badge badge-added">Added</span><b>Required version:</b> <code>AppVersion</code> now accepts version strings such as <code>5.0.0</code> or <code>5.0.0.5291</code>, so skins can require a specific revision. Existing packed integer values still work.</li>
+			<li><span class="badge badge-added">Added</span><b>Syntax version:</b> Skin authors can now opt into <a href="https://docs.rainmeter.net/manual/skins/rainmeter-section/#SyntaxVersion">SyntaxVersion=2</a> in the <code>[Rainmeter]</code> section.</li>
+			<li><span class="badge badge-added">Added</span><b>Option inheritance:</b> Meters and measures can now use <code>@Inherit</code> to reuse options from other sections. It works like <code>MeterStyle</code>, with support for measures too. See <a href="https://docs.rainmeter.net/manual/skins/inherit/">Option inheritance</a>.</li>
+			<li><span class="badge badge-added">Added</span><b>Skin variables:</b> New <code>[$Skin...]</code> variables let you read a skin’s position and size, including physical pixel values and zoomed sizes. They also provide its DPI factor, zoom factor, z-position, and visibility. See <a href="https://docs.rainmeter.net/manual/variables/built-in-variables/#SkinVariables">Skin variables</a>.</li>
+			<li><span class="badge badge-added">Added</span><b>Display variables:</b> New <code>[$Display...]</code> and <code>[$DisplayDevice...]</code> variables let you read monitor and device details. These include positions, sizes, work areas, physical coordinates, virtual screen bounds, DPI factors, names, numbers, and counts. See <a href="https://docs.rainmeter.net/manual/variables/built-in-variables/#MonitorVariables">Monitor variables</a>.</li>
+			<li><span class="badge badge-added">Added</span><b>Environment variables:</b> You can now use Windows environment variables with <code>[%VariableName]</code>.</li>
+			<li><span class="badge badge-added">Added</span><b>Formulas:</b> Measure names and <code>$Skin...</code> and <code>$Display...</code> variables can now be used without brackets in formulas throughout skins.</li>
+			<li><span class="badge badge-added">Added</span><b>Invisible updates:</b> The <code>Update</code> option now lets you set a <a href="https://docs.rainmeter.net/manual/skins/rainmeter-section/#InvisibleUpdates">separate update interval</a> for hidden skins, such as <code>Update=1000 | Invisible 10000</code>.</li>
+			<li><span class="badge badge-added">Added</span><b>Visibility actions:</b> Use <a href="https://docs.rainmeter.net/manual/skins/rainmeter-section/#OnVisibilityChangeAction">OnVisibilityChangeAction</a> in the <code>[Rainmeter]</code> section to run an action when a skin becomes visible, fully covered, or hidden.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Text file encoding:</b> Rainmeter now fully supports UTF-8 skin and configuration files.</li>
+		</ul>
+
+		<h3 id="Meters">Meters and images <a class="heading-anchor" href="#Meters" aria-label="Link to Meters and images">#</a></h3>
+		<ul>
+			<li><span class="badge badge-added">Added</span><b>TextEdit meter:</b> <a href="https://docs.rainmeter.net/manual/meters/textedit/">Meter=TextEdit</a> draws editable text fields directly in the skin. You can style and position them like other meters without having to align a separate input window as you did with the deprecated InputText plugin.</li>
+			<li><span class="badge badge-added">Added</span><b>TextEdit bangs:</b> You can now control input fields with <code>!TextEdit:Focus</code>, <code>:Dismiss</code>, <code>:Submit</code>, <code>:Select</code>, <code>:SelectAll</code>, <code>:SetText</code>, <code>:Clear</code>, <code>:Reset</code>, <code>:ScrollByLine</code>, and <code>:ResetScroll</code>.</li>
+			<li><span class="badge badge-added">Added</span><b>String meter:</b> You can now align text to both edges with <code>StringAlign=Justify</code>.</li>
+			<li><span class="badge badge-added">Added</span><b>SVG meter:</b> <a href="https://docs.rainmeter.net/manual/meters/svg/">Meter=SVG</a> now displays SVG files or inline SVG code. Use <code>Attribute</code>, <code>Attribute2</code>, and so on to change element attributes. You can target an element by ID, the root <code>svg</code> element, or every element with <code>*</code>.</li>
+			<li><span class="badge badge-added">Added</span><b>Line meter:</b> <a href="https://docs.rainmeter.net/manual/meters/line/#LineJoin">LineJoin</a> now lets you choose how line segments join.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Shape errors:</b> Errors and warnings now show which Shape option caused the problem.</li>
+			<li><span class="badge badge-fixed">Fixed</span><b>TransformationMatrix:</b> Removing this option or leaving it empty now clears the meter’s previous transformation.</li>
+		</ul>
+
+		<h3 id="Measures">Measures <a class="heading-anchor" href="#Measures" aria-label="Link to Measures">#</a></h3>
+		<ul>
+			<li><span class="badge badge-changed">Changed</span><b>Built-in measures:</b> ActionTimer, AdvancedCPU, AudioLevel, CoreTemp, FileView, FolderInfo, InputText, iTunes, PerfMon, Ping, Power, Quote, ResMon, RunCommand, SpeedFan, UsageMonitor, WindowMessage, and Audio (formerly Win7Audio) are now built-in measures. You can still use the existing <code>Measure=Plugin</code> syntax.</li>
+		</ul>
+
+		<h4 id="WebParser">WebParser <a class="heading-anchor" href="#WebParser" aria-label="Link to WebParser">#</a></h4>
+		<ul>
+			<li><span class="badge badge-added">Added</span><b>WebParser JSON:</b> <a href="https://docs.rainmeter.net/manual/measures/webparser/jsonpointer/">JsonPointer</a> now lets you read values from JSON responses without a regular expression. Child measures can select values within their parent’s selected JSON node. Use <code>JsonPointer=1</code> to enable JSON parsing without selecting a value.</li>
+			<li><span class="badge badge-added">Added</span><b>WebParser commands:</b> <code>!WebParser:Refetch</code> and <code>!WebParser:ClearResults</code> are aliases for the existing <code>!CommandMeasure</code> commands <code>Update</code> and <code>Reset</code>, respectively.</li>
+			<li><span class="badge badge-changed">Changed</span><b>WebParser encoding:</b> WebParser now detects the text encoding of local <code>file://</code> URLs, including UTF-8 and UTF-16, when using the default <code>CodePage=0</code>.</li>
+			<li><span class="badge badge-fixed">Fixed</span><b>WebParser downloads:</b> Downloads now work when the path in an HTTP or HTTPS URL contains characters such as accented letters or Japanese text.</li>
+		</ul>
+
+		<h4 id="FileView">FileView <a class="heading-anchor" href="#FileView" aria-label="Link to FileView">#</a></h4>
+		<ul>
+			<li><span class="badge badge-added">Added</span><b>FileView filtering:</b> <a href="https://docs.rainmeter.net/manual/measures/fileview/#ExcludeExtensions">ExcludeExtensions</a> now lets you hide files with the listed extensions. If you also set <code>Extensions</code>, that setting takes priority.</li>
+			<li><span class="badge badge-added">Added</span><b>FileView commands:</b> <code>IndexUp</code> and <code>IndexDown</code> now accept a step count so you can move several entries at once.</li>
+			<li><span class="badge badge-changed">Changed</span><b>FileView icons:</b> With <code>Type=Icon</code>, FileView now supplies a Windows icon directly to an Image meter without writing a file. If you need a file path, set <a href="https://docs.rainmeter.net/manual/measures/fileview/#IconPath">IconPath</a> to save an <code>.ico</code> file and return its full path.</li>
+		</ul>
+
+		<h4 id="NowPlaying">NowPlaying <a class="heading-anchor" href="#NowPlaying" aria-label="Link to NowPlaying">#</a></h4>
+		<ul>
+			<li id="WindowsMediaPlayers"><span class="badge badge-added">Added</span><b>Windows media players:</b> NowPlaying can now use <code>PlayerName=Windows</code> to read track details and control the current <a href="https://docs.rainmeter.net/manual/measures/nowplaying/#Windows">Windows media session</a>. This works with apps that publish Windows media controls, including Spotify and supported browser players. Available track details and controls depend on the app.</li>
+			<li><span class="badge badge-added">Added</span><b>NowPlaying covers:</b> NowPlaying now supports local <code>.webp</code> and <code>.avif</code> covers, plus covers embedded in Ogg Vorbis files.</li>
+			<li><span class="badge badge-added">Added</span><b>NowPlaying commands:</b> The new <code>!NowPlaying:</code> bangs are aliases for existing <code>!CommandMeasure</code> commands. For example, <code>!NowPlaying:TogglePlay</code> corresponds to <code>PlayPause</code>.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Spotify:</b> <code>PlayerName=Spotify</code> now uses the same Windows media session as <code>PlayerName=Windows</code>. That session may belong to another app. <code>OpenPlayer</code>, <code>ClosePlayer</code>, and <code>TogglePlayer</code> no longer launch or close Spotify.</li>
+			<li><span class="badge badge-fixed">Fixed</span><b>NowPlaying:</b> NowPlaying no longer keeps Windows Media Player running in the background after you close it.</li>
+		</ul>
+
+		<h4 id="Audio">Audio and AudioLevel <a class="heading-anchor" href="#Audio" aria-label="Link to Audio and AudioLevel">#</a></h4>
+		<ul>
+			<li><span class="badge badge-added">Added</span><b>AudioLevel:</b> <code>OnAudioStartAction</code> and <code>OnAudioEndAction</code> now run when audio playback starts or ends. Skins can use these actions to change how often they update during playback. Disabling the measure stops audio monitoring and these actions.</li>
+			<li><span class="badge badge-fixed">Fixed</span><b>Audio:</b> Volume commands now work when the output device is already unmuted.</li>
+			<li><span class="badge badge-fixed">Fixed</span><b>AudioLevel:</b> AudioLevel now reinitializes when the default audio device changes. USB speakers no longer prevent automatic sleep.</li>
+		</ul>
+
+		<h4 id="OtherMeasures">Other measures <a class="heading-anchor" href="#OtherMeasures" aria-label="Link to Other measures">#</a></h4>
+		<ul>
+			<li><span class="badge badge-added">Added</span><b>DragDrop measure:</b> The Drag&amp;Drop plugin is now built in as <code>Measure=DragDrop</code>. The existing plugin syntax still works. The <code>FancyRenderer</code> option has been removed.</li>
+			<li><span class="badge badge-added">Added</span><b>Mouse measure:</b> <a href="https://docs.rainmeter.net/manual/measures/mouse/">Measure=Mouse</a> is now built in, with support for mouse coordinates and actions.</li>
+			<li><span class="badge badge-added">Added</span><b>Mouse click capture:</b> You can now use <code>!Mouse:StartCapture</code> to capture the next click on any monitor. It runs the matching button-up action with the click position in <code>$MouseX$</code> and <code>$MouseY$</code>. Press Escape or use <code>!Mouse:StopCapture</code> to cancel. Set the overlay color with <code>CaptureOverlayColor</code> and its system cursor with <code>CaptureOverlayCursorName</code>.</li>
+			<li><span class="badge badge-added">Added</span><b>Locale-formatted numbers:</b> String, Registry, and WebParser measures can now use <code>NumberConversionFormat=Locale</code> to read numbers in your Windows regional format. For example, <code>1.234,56</code> can be read as <code>1234.56</code>.</li>
+			<li><span class="badge badge-added">Added</span><b>Time measure:</b> <a href="https://docs.rainmeter.net/manual/measures/time/#TimeStampFormat">TimeStampFormat</a> now supports ordinal dates, week-number dates, ISO week dates, and the <code>%F</code>, <code>%g</code>, <code>%G</code>, <code>%u</code>, <code>%V</code>, <code>%z</code>, and <code>%Z</code> codes. Time-zone offsets now convert timestamps to UTC. <code>%c</code>, <code>%x</code>, and <code>%X</code> use the selected Windows regional format. Supported modifiers are now handled, and invalid or conflicting input produces an error.</li>
+			<li><span class="badge badge-added">Added</span><b>UsageMonitor:</b> You can now use <code>Index=Count</code> to count instances, <code>Index=Sum</code> for totals, and <code>Index=Average</code> for averages. Process V2 instances can now be grouped by process name. The first collected value is now returned before <code>UpdateDivider</code> takes effect.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Quote encoding:</b> The Quote measure now detects text file encoding automatically, including UTF-8 and UTF-16.</li>
+			<li><span class="badge badge-changed">Changed</span><b>RunCommand:</b> Stopping a command now also stops any processes it started, including their child processes.</li>
+			<li><span class="badge badge-changed">Changed</span><b>WiFiStatus:</b> Where Windows supports it, WiFiStatus now checks connection quality and speed without repeatedly requesting location access. This also keeps the Windows capability access log from growing too large.</li>
+			<li><span class="badge badge-fixed">Fixed</span><b>InputText:</b> Right-clicking to copy or paste no longer closes the input box. You can also scroll through text that extends beyond the visible area.</li>
+			<li><span class="badge badge-fixed">Fixed</span><b>RecycleManager:</b> Rainmeter no longer freezes while emptying a large recycle bin.</li>
+		</ul>
+
+		<h3 id="Bangs">Bangs and command line arguments <a class="heading-anchor" href="#Bangs" aria-label="Link to Bangs and command line arguments">#</a></h3>
+		<h4 id="SkinBangs">Skins, groups, and options <a class="heading-anchor" href="#SkinBangs" aria-label="Link to Skins, groups, and options">#</a></h4>
+		<ul>
+			<li><span class="badge badge-added">Added</span><b>Skin bang namespace:</b> <code>!Skin:Load</code>, <code>!Skin:Unload</code>, <code>!Skin:Toggle</code>, and <code>!Skin:Edit</code> are now aliases for the existing config commands. Use <code>[!Skin:Unload *]</code> to unload all skins. With the <code>!Skin:</code> prefix, bangs that accept a skin target can now put that target first.</li>
+			<li><span class="badge badge-added">Added</span><b>Group selectors:</b> Skin and meter selectors can now match several groups. Use <code>Group=a|b</code> to match either group, or <code>Group=a&amp;b</code> to require both. A selector cannot mix <code>|</code> and <code>&amp;</code>.</li>
+			<li><span class="badge badge-added">Added</span><b>Zoom bangs:</b> <a href="https://docs.rainmeter.net/manual/bangs/#SetZoomFactor">!SetZoomFactor</a> now lets you change a skin’s zoom.</li>
+			<li><span class="badge badge-added">Added</span><b>Update interval:</b> <a href="https://docs.rainmeter.net/manual/bangs/#SetUpdate">!SetUpdate</a> now lets you change how often a visible skin updates. It leaves the hidden skin update interval unchanged.</li>
+			<li><span class="badge badge-added">Added</span><b>Visibility override:</b> You can now use <code>!ForceEnableVisibleMode</code> to keep a skin updating and drawing even when it is hidden from view.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Activating skins:</b> Activating a loaded skin now brings it in front of other windows at the same z-position. Activating an active config or deactivating an inactive one no longer produces unnecessary warnings.</li>
+			<li><span class="badge badge-changed">Changed</span><b>SetOption:</b> You can now leave out the section argument of <code>!SetOption</code> to change an option in the current section.</li>
+			<li><span class="badge badge-fixed">Fixed</span><b>Writing multiline values:</b> <code>!WriteKeyValue</code> now preserves line breaks by saving them as <code>#CRLF#</code>.</li>
+		</ul>
+
+		<h4 id="MeasureBangs">Meter and measure commands <a class="heading-anchor" href="#MeasureBangs" aria-label="Link to Meter and measure commands">#</a></h4>
+		<ul>
+			<li><span class="badge badge-added">Added</span><b>Meter and measure bangs:</b> New <code>!TextEdit:</code>, <code>!WebParser:</code>, <code>!NowPlaying:</code>, and <code>!Mouse:</code> commands let you control these meters and measures. Section commands can now target a group with <code>Group=GroupName</code>. You can also leave out the section selector when running a command from a matching section’s action.</li>
+			<li><span class="badge badge-added">Added</span><b>Measure groups:</b> <a href="https://docs.rainmeter.net/manual/bangs/#CommandMeasureGroup">!CommandMeasureGroup</a> now lets you send a command to all measures in a group.</li>
+			<li><span class="badge badge-added">Added</span><b>Media keys:</b> <code>!SendKey</code> now lets you send <code>MediaNextTrack</code>, <code>MediaPrevTrack</code>, <code>MediaStop</code>, <code>MediaPlayPause</code>, <code>VolumeMute</code>, <code>VolumeDown</code>, and <code>VolumeUp</code>. It replaces the now deprecated MediaKey measure.</li>
+			<li><span class="badge badge-added">Added</span><b>Audio measure bangs:</b> The new <a href="https://docs.rainmeter.net/manual/measures/audio/">!Audio:</a> bangs provide shortcuts for controlling volume, output devices, and mute. Unlike <code>!CommandMeasure</code> with <code>SetVolume</code>, <code>!Audio:SetVolume</code> preserves the mute setting.</li>
+			<li><span class="badge badge-added">Added</span><b>Measure command aliases:</b> ActionTimer, Loop, RecycleManager, RunCommand, and WindowMessage now have aliases for existing <a href="https://docs.rainmeter.net/manual/bangs/#CommandMeasure">!CommandMeasure</a> commands. For example, <code>[!Loop:Reset MyLoop]</code> does the same thing as <code>[!CommandMeasure MyLoop "Reset"]</code>.</li>
+		</ul>
+
+		<h4 id="ApplicationBangs">Debugging, restarting, and launching <a class="heading-anchor" href="#ApplicationBangs" aria-label="Link to Debugging, restarting, and launching">#</a></h4>
+		<ul>
+			<li><span class="badge badge-added">Added</span><b>Debug dialog:</b> <a href="https://docs.rainmeter.net/manual/bangs/#Debug">!Debug</a> now opens the Debug dialog.</li>
+			<li><span class="badge badge-added">Added</span><b>Restart:</b> You can now restart Rainmeter with <code>!Restart</code> or <code>Rainmeter.exe /Restart</code>. The latter replaces RestartRainmeter.exe, but existing skin actions that use RestartRainmeter.exe still work. See <a href="https://docs.rainmeter.net/manual/bangs/#Restart">!Restart</a>.</li>
+			<li><span class="badge badge-added">Added</span><b>Launch before executing bangs:</b> You can now use <code>Rainmeter.exe [!Launch][!Bang][!Bang2]</code> to start Rainmeter if needed, then run the bangs. See <a href="https://docs.rainmeter.net/manual/bangs/#Launch">!Launch</a>.</li>
+		</ul>
+
+		<h3 id="Lua">Lua scripting <a class="heading-anchor" href="#Lua" aria-label="Link to Lua scripting">#</a></h3>
+		<ul>
+			<li><span class="badge badge-added">Added</span><b>Unicode strings:</b> <a href="https://docs.rainmeter.net/manual/lua-scripting/#Unicode">Unicode scripts</a> now have <code>uc</code> string functions for matching, replacing text, measuring length, slicing, changing case, reversing, and converting codepoints. Scripts saved with a UTF-8 BOM are now recognized as Unicode scripts, alongside UTF-16 scripts.</li>
+			<li><span class="badge badge-added">Added</span><b>Text files:</b> <code>SKIN:ReadTextFile</code> and <code>SKIN:WriteTextFile</code> now let you read and write text files with Unicode conversion. <code>WriteTextFile</code> uses UTF-8 by default.</li>
+			<li><span class="badge badge-added">Added</span><b>Setting options and variables:</b> <a href="https://docs.rainmeter.net/manual/lua-scripting/#SetOption">SKIN:SetOption</a>, <a href="https://docs.rainmeter.net/manual/lua-scripting/#SetOptionGroup">SKIN:SetOptionGroup</a>, and <a href="https://docs.rainmeter.net/manual/lua-scripting/#SetVariable">SKIN:SetVariable</a> now let you set options or variables directly. Pass a table to set several name/value pairs at once. Meter and measure objects now support <code>SetOption</code> too.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Lua scripting:</b> Lua scripts now use LuaJIT for faster performance.</li>
+			<li><span class="badge badge-fixed">Fixed</span><b>Meter dimensions:</b> Changes made with Lua meter <code>SetW()</code> and <code>SetH()</code> now persist, just like <code>SetX</code> and <code>SetY</code>. Text is remeasured when needed.</li>
+			<li><span class="badge badge-fixed">Fixed</span><b>Script errors:</b> Failed Lua callbacks no longer cause memory corruption or crashes. Errors from callbacks and <code>!CommandMeasure</code> are now clearer. Custom function calls and <code>dofile</code> are also handled correctly.</li>
+		</ul>
+
+		<h3 id="PluginAPI">Plugin API <a class="heading-anchor" href="#PluginAPI" aria-label="Link to Plugin API">#</a></h3>
+		<ul>
+			<li><span class="badge badge-added">Added</span><a href="https://docs.rainmeter.net/developers/plugin/cpp/api/">Plugins can now read</a> a skin’s effective scale, DPI scale, zoom scale, transparency, click-through state, and draggable state. <code>HandleSkinSettingChange</code> now notifies plugins when these settings change. Plugin position, size, and font-size options now support scaling too.</li>
 		</ul>
 
 		<h3 id="Fixes">Other fixes <a class="heading-anchor" href="#Fixes" aria-label="Link to Other fixes">#</a></h3>
@@ -249,6 +273,18 @@ title: 'Rainmeter 5.0 Changes'
 			<li><span class="badge badge-fixed">Fixed</span><b>Mouse wheel:</b> Moving the pointer quickly from one skin to another no longer causes the second skin to stop responding to the mouse wheel.</li>
 			<li><span class="badge badge-fixed">Fixed</span><b>Tooltips:</b> When hiding or showing a meter moves other meters, their tooltips now follow them to the correct position.</li>
 			<li><span class="badge badge-fixed">Fixed</span><b>Skin menus:</b> Rainmeter could crash if a custom menu opened by <code>OnRefreshAction</code> unloaded and reloaded its own skin.</li>
+		</ul>
+
+		<h3 id="Compatibility">Compatibility and installation <a class="heading-anchor" href="#Compatibility" aria-label="Link to Compatibility and installation">#</a></h3>
+		<ul>
+			<li><span class="badge badge-added">Added</span><b>Update confirmation:</b> Rainmeter now asks for confirmation before installing automatic updates.</li>
+			<li><span class="badge badge-changed">Changed</span><b>System requirements:</b> Rainmeter now requires 64-bit Windows 10 (version 1903 or later) or Windows 11. 32-bit Windows and older Windows versions are no longer supported.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Starting with Windows:</b> If you choose to start Rainmeter when you sign in, the standard installer now adds a registry entry for your Windows account. When you upgrade, the installer removes the old Rainmeter shortcut from the Startup folder.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Skin packages:</b> Standard installations now check the <code>.rmskin</code> file association at startup and try to repair it if needed. File Explorer lists these files as <b>Rainmeter Skin Package</b>.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Update settings:</b> <code>DisableAutoUpdate</code> now controls both update checks and automatic downloads. The old <code>DisableVersionCheck</code> setting is still recognized for compatibility.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Update checks:</b> Rainmeter now checks for updates five minutes after startup, then once a day.</li>
+			<li><span class="badge badge-fixed">Fixed</span><b>Installer:</b> The installer now works better with Windows Smart App Control.</li>
+			<li><span class="badge badge-fixed">Fixed</span><b>Automatic updates:</b> Rainmeter now updates a standard installation in its existing folder, even if you installed it outside Program Files.</li>
 		</ul>
 	</div>
 </div>
