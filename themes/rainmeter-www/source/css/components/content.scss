@@ -64,6 +64,7 @@ td {
     line-height: 1.5;
     background: #183a51;
     color: #b5e6f5;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 25%, transparent);
 }
 .release-notes .badge {
     position: absolute;
@@ -87,6 +88,28 @@ td {
 .badge-release {
     background: #343252;
     color: #d3cbff;
+}
+@include light-theme {
+    .badge {
+        background: #d7effb;
+        color: #145577;
+    }
+    .badge-added {
+        background: #d5f3e6;
+        color: #156046;
+    }
+    .badge-fixed {
+        background: #ffedcf;
+        color: var(--warning-text);
+    }
+    .badge-removed {
+        background: #ffe1e7;
+        color: #912b43;
+    }
+    .badge-release {
+        background: #eae5ff;
+        color: #51418d;
+    }
 }
 .heading-anchor {
     opacity: 0;
