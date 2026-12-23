@@ -15,10 +15,10 @@ menu:
 
 # Downloads
 downloads:
-  versionName: '5.0.1 Release'
-  date: 'December 20, 2026'
-  downloadURL: https://github.com/rainmeter/rainmeter/releases/download/v5.0.1.5402/Rainmeter-5.0.1.exe
-  mirrorURL: https://builds.rainmeter.net/Rainmeter-5.0.1.exe
+  versionName: '5.0.2 Release'
+  date: 'December 24, 2026'
+  downloadURL: https://github.com/rainmeter/rainmeter/releases/download/v5.0.2.5423/Rainmeter-5.0.2.exe
+  mirrorURL: https://builds.rainmeter.net/Rainmeter-5.0.2.exe
   releaseNotesURL: /changes-5.0
   enabled: true
 
