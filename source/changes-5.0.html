@@ -173,7 +173,6 @@ releaseAnchor: Rainmeter5
 		<ul>
 			<li><span class="badge badge-added">Added</span><b>FileView filtering:</b> <a href="https://docs.rainmeter.net/manual/measures/fileview/#ExcludeExtensions">ExcludeExtensions</a> now lets you hide files with the listed extensions. If you also set <code>Extensions</code>, that setting takes priority.</li>
 			<li><span class="badge badge-added">Added</span><b>FileView commands:</b> <code>IndexUp</code> and <code>IndexDown</code> now accept a step count so you can move several entries at once.</li>
-			<li><span class="badge badge-changed">Changed</span><b>FileView icons:</b> With <code>Type=Icon</code>, FileView now supplies a Windows icon directly to an Image meter without writing a file. If you need a file path, set <a href="https://docs.rainmeter.net/manual/measures/fileview/#IconPath">IconPath</a> to save an <code>.ico</code> file and return its full path.</li>
 		</ul>
 
 		<h4 id="NowPlaying">NowPlaying <a class="heading-anchor" href="#NowPlaying" aria-label="Link to NowPlaying">#</a></h4>
@@ -182,14 +181,15 @@ releaseAnchor: Rainmeter5
 			<li><span class="badge badge-added">Added</span><b>NowPlaying covers:</b> NowPlaying now supports local <code>.webp</code> and <code>.avif</code> covers, plus covers embedded in Ogg Vorbis files.</li>
 			<li><span class="badge badge-added">Added</span><b>NowPlaying commands:</b> The new <code>!NowPlaying:</code> bangs are aliases for existing <code>!CommandMeasure</code> commands. For example, <code>!NowPlaying:TogglePlay</code> corresponds to <code>PlayPause</code>.</li>
 			<li><span class="badge badge-changed">Changed</span><b>Spotify:</b> <code>PlayerName=Spotify</code> now uses the same Windows media session as <code>PlayerName=Windows</code>. That session may belong to another app. <code>OpenPlayer</code>, <code>ClosePlayer</code>, and <code>TogglePlayer</code> no longer launch or close Spotify.</li>
-			<li><span class="badge badge-fixed">Fixed</span><b>NowPlaying:</b> NowPlaying no longer keeps Windows Media Player running in the background after you close it.</li>
+			<li><span class="badge badge-fixed">Fixed</span><b>NowPlaying:</b> Closing Windows Media Player now lets it exit even when a skin uses NowPlaying.</li>
 		</ul>
 
 		<h4 id="Audio">Audio and AudioLevel <a class="heading-anchor" href="#Audio" aria-label="Link to Audio and AudioLevel">#</a></h4>
 		<ul>
-			<li><span class="badge badge-added">Added</span><b>AudioLevel:</b> <code>OnAudioStartAction</code> and <code>OnAudioEndAction</code> now run when audio playback starts or ends. Skins can use these actions to change how often they update during playback. Disabling the measure stops audio monitoring and these actions.</li>
+			<li><span class="badge badge-added">Added</span><b>AudioLevel:</b> <code>OnAudioStartAction</code> and <code>OnAudioEndAction</code> now run when audio playback starts or ends. Skins can use these actions to change how often they update during playback. These actions run only while the measure is enabled.</li>
 			<li><span class="badge badge-fixed">Fixed</span><b>Audio:</b> Volume commands now work when the output device is already unmuted.</li>
-			<li><span class="badge badge-fixed">Fixed</span><b>AudioLevel:</b> AudioLevel now reinitializes when the default audio device changes. USB speakers no longer prevent automatic sleep.</li>
+			<li><span class="badge badge-fixed">Fixed</span><b>AudioLevel:</b> AudioLevel now reinitializes when the default audio device changes.</li>
+			<li><span class="badge badge-fixed">Fixed</span><b>AudioLevel:</b> Disabling the measure stops audio monitoring. USB speakers no longer keep the PC from going to sleep automatically.</li>
 		</ul>
 
 		<h4 id="OtherMeasures">Other measures <a class="heading-anchor" href="#OtherMeasures" aria-label="Link to Other measures">#</a></h4>
@@ -201,9 +201,9 @@ releaseAnchor: Rainmeter5
 			<li><span class="badge badge-added">Added</span><b>Time measure:</b> <a href="https://docs.rainmeter.net/manual/measures/time/#TimeStampFormat">TimeStampFormat</a> now supports ordinal dates, week-number dates, ISO week dates, and the <code>%F</code>, <code>%g</code>, <code>%G</code>, <code>%u</code>, <code>%V</code>, <code>%z</code>, and <code>%Z</code> codes. Time-zone offsets now convert timestamps to UTC. <code>%c</code>, <code>%x</code>, and <code>%X</code> use the selected Windows regional format. Supported modifiers are now handled, and invalid or conflicting input produces an error.</li>
 			<li><span class="badge badge-added">Added</span><b>UsageMonitor:</b> You can now use <code>Index=Count</code> to count instances, <code>Index=Sum</code> for totals, and <code>Index=Average</code> for averages. Process V2 instances can now be grouped by process name. The first collected value is now returned before <code>UpdateDivider</code> takes effect.</li>
 			<li><span class="badge badge-changed">Changed</span><b>Quote encoding:</b> The Quote measure now detects text file encoding automatically, including UTF-8 and UTF-16.</li>
-			<li><span class="badge badge-changed">Changed</span><b>RunCommand:</b> Stopping a command now also stops any processes it started, including their child processes.</li>
-			<li><span class="badge badge-changed">Changed</span><b>WiFiStatus:</b> Where Windows supports it, WiFiStatus now checks connection quality and speed without repeatedly requesting location access. This also keeps the Windows capability access log from growing too large.</li>
-			<li><span class="badge badge-fixed">Fixed</span><b>RecycleManager:</b> Rainmeter no longer freezes while emptying a large recycle bin.</li>
+			<li><span class="badge badge-fixed">Fixed</span><b>RecycleManager:</b> Emptying a large recycle bin no longer freezes Rainmeter.</li>
+			<li><span class="badge badge-changed">Changed</span><b>WiFiStatus:</b> WiFiStatus reads network information only when needed. Where Windows supports it, the measure checks connection quality and speed without repeatedly requesting location access, which also keeps the Windows capability access log from growing too large.</li>
+			<li><span class="badge badge-changed">Changed</span><b>RunCommand:</b> Stopping a command also stops the processes it started, including their child processes.</li>
 		</ul>
 
 		<h3 id="Bangs">Bangs and command line arguments <a class="heading-anchor" href="#Bangs" aria-label="Link to Bangs and command line arguments">#</a></h3>
@@ -240,7 +240,6 @@ releaseAnchor: Rainmeter5
 			<li><span class="badge badge-added">Added</span><b>Unicode strings:</b> <a href="https://docs.rainmeter.net/manual/lua-scripting/#Unicode">Unicode scripts</a> now have <code>uc</code> string functions for matching, replacing text, measuring length, slicing, changing case, reversing, and converting codepoints. Scripts saved with a UTF-8 BOM are now recognized as Unicode scripts, alongside UTF-16 scripts.</li>
 			<li><span class="badge badge-added">Added</span><b>Text files:</b> <code>SKIN:ReadTextFile</code> and <code>SKIN:WriteTextFile</code> now let you read and write text files with Unicode conversion. <code>WriteTextFile</code> uses UTF-8 by default.</li>
 			<li><span class="badge badge-added">Added</span><b>Setting options and variables:</b> <a href="https://docs.rainmeter.net/manual/lua-scripting/#SetOption">SKIN:SetOption</a>, <a href="https://docs.rainmeter.net/manual/lua-scripting/#SetOptionGroup">SKIN:SetOptionGroup</a>, and <a href="https://docs.rainmeter.net/manual/lua-scripting/#SetVariable">SKIN:SetVariable</a> now let you set options or variables directly. Pass a table to set several name/value pairs at once. Meter and measure objects now support <code>SetOption</code> too.</li>
-			<li><span class="badge badge-changed">Changed</span><b>Lua scripting:</b> Lua scripts now use LuaJIT for faster performance.</li>
 			<li><span class="badge badge-fixed">Fixed</span><b>Meter dimensions:</b> Changes made with Lua meter <code>SetW()</code> and <code>SetH()</code> now persist, just like <code>SetX</code> and <code>SetY</code>. Text is remeasured when needed.</li>
 			<li><span class="badge badge-fixed">Fixed</span><b>Script errors:</b> Failed Lua callbacks no longer cause memory corruption or crashes. Errors from callbacks and <code>!CommandMeasure</code> are now clearer. Custom function calls and <code>dofile</code> are also handled correctly.</li>
 		</ul>
@@ -250,9 +249,49 @@ releaseAnchor: Rainmeter5
 			<li><span class="badge badge-added">Added</span><a href="https://docs.rainmeter.net/developers/plugin/cpp/api/">Plugins can now read</a> a skin’s effective scale, DPI scale, zoom scale, transparency, click-through state, and draggable state. <code>HandleSkinSettingChange</code> now notifies plugins when these settings change. Plugin position, size, and font-size options now support scaling too.</li>
 		</ul>
 
+		<h3 id="Performance">Performance <a class="heading-anchor" href="#Performance" aria-label="Link to Performance">#</a></h3>
+		<h4 id="Drawing">Drawing (CPU and GPU) <a class="heading-anchor" href="#Drawing" aria-label="Link to Drawing (CPU and GPU)">#</a></h4>
+		<ul>
+			<li><span class="badge badge-changed">Changed</span><b>Covered skins:</b> Rainmeter skips drawing a skin while other windows completely cover it.</li>
+			<li><span class="badge badge-changed">Changed</span><b>String meters:</b> Rainmeter lays out text again only when the text or its formatting changes.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Shape meters:</b> With <code>DynamicVariables=1</code> or <code>!SetOption</code>, Rainmeter rebuilds a shape only when its definition changes.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Drawing colors:</b> Rainmeter reuses the brushes it needs to draw text, backgrounds, and lines.</li>
+		</ul>
+
+		<h4 id="LoadingAndUpdates">Loading and updates (CPU) <a class="heading-anchor" href="#LoadingAndUpdates" aria-label="Link to Loading and updates (CPU)">#</a></h4>
+		<ul>
+			<li><span class="badge badge-changed">Changed</span><b>INI files:</b> A new reader speeds up loading and refreshing skins.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Options and variables:</b> Rainmeter copies less text when reading skin options and resolving variables.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Measure updates:</b> <code>Substitute</code>, <code>IfActions</code>, and String measures do less work each time a measure updates.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Regular expressions:</b> <code>IfMatch</code> and <code>Substitute</code> reuse compiled patterns across updates.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Bangs:</b> Rainmeter looks up bang names faster.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Lua:</b> Rainmeter now runs scripts with LuaJIT 2.1 for faster execution.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Performance counters:</b> UsageMonitor, PerfMon, and AdvancedCPU read only the counters they use. This also saves memory. For GPU counters, UsageMonitor looks up process names only for the processes it needs to identify.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Mouse tracking:</b> Rainmeter uses one shared timer for mouse tracking and stops it when it has nothing to track.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Skin positions:</b> During a skin update, Rainmeter recalculates the skin’s position only if its size changes.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Quote:</b> Quote keeps the text file in memory and reads it again only when the file changes.</li>
+		</ul>
+
+		<h4 id="Memory">Memory <a class="heading-anchor" href="#Memory" aria-label="Link to Memory">#</a></h4>
+		<ul>
+			<li><span class="badge badge-changed">Changed</span><b>Drawing buffers:</b> Each skin uses one fewer drawing buffer. Larger skins save more memory.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Meters and measures:</b> Rainmeter allocates memory for mouse actions, tooltips, IfActions, averages, containers, and shape details only when they are used.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Images:</b> Images with no crop, tint, rotation, or other effects no longer need a second copy.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Windows Segment Heap:</b> Rainmeter uses the Segment Heap on Windows 10 version 2004 and later to reduce memory use.</li>
+			<li><span class="badge badge-changed">Changed</span><b>.NET:</b> Rainmeter’s bundled measures no longer need .NET. UsageMonitor and InputText were the last to use it and now run as native C++. Third-party C# plugins still require .NET.</li>
+			<li><span class="badge badge-fixed">Fixed</span><b>Lua load errors:</b> Since <a href="https://docs.rainmeter.net/history/#r5423">5.0.2</a>, Rainmeter frees the memory for a Lua script as soon as it fails to load.</li>
+		</ul>
+
+		<h4 id="Disk">Disk <a class="heading-anchor" href="#Disk" aria-label="Link to Disk">#</a></h4>
+		<ul>
+			<li><span class="badge badge-changed">Changed</span><b>FileView icons:</b> With <code>Type=Icon</code>, FileView passes the icon directly to an Image meter. Set <a href="https://docs.rainmeter.net/manual/measures/fileview/#IconPath">IconPath</a> if you need to save an <code>.ico</code> file and get its full path.</li>
+			<li><span class="badge badge-changed">Changed</span><b>Skin settings:</b> Bangs such as <code>!ZPos</code> and <code>!Draggable</code> wait 10 seconds before saving settings to disk, so repeated calls can share one write.</li>
+			<li><span class="badge badge-changed">Changed</span><b>INI files:</b> Rainmeter reads INI files directly without creating temporary copies.</li>
+		</ul>
+
 		<h3 id="Fixes">Other fixes <a class="heading-anchor" href="#Fixes" aria-label="Link to Other fixes">#</a></h3>
 		<ul>
-			<li><span class="badge badge-fixed">Fixed</span><b>Measures:</b> Fixed issues that could freeze or crash Rainmeter when using WebParser, NowPlaying, or RecycleManager.</li>
+			<li><span class="badge badge-fixed">Fixed</span><b>Measures:</b> Fixed issues that could freeze or crash Rainmeter when using WebParser or NowPlaying.</li>
 			<li><span class="badge badge-fixed">Fixed</span><b>Containers:</b> An empty <code>Container</code> value no longer selects an unnamed meter and accidentally clips other meters.</li>
 			<li><span class="badge badge-fixed">Fixed</span><b>Container redraws:</b> In skins with multiple containers, showing or hiding a meter now takes effect on the first redraw.</li>
 			<li><span class="badge badge-fixed">Fixed</span><b>Skin fading:</b> Refreshing a skin during a fade no longer leaves it partially transparent. Starting a new fade while one is already running no longer makes the fade jump to its end value.</li>
